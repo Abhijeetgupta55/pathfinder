@@ -1,0 +1,22 @@
+# Sanity baseline: few agents, open map. Expect zero or near-zero collisions.
+name: phase1_open_4agents
+seed: 42
+
+env:
+  map_kind: random
+  size: 30
+  density: 0.0
+  num_agents: 4
+  max_episode_steps: 256
+  collision_system: priority
+  on_target: nothing
+  obs_radius: 5
+
+planner:
+  name: a_star
+
+metrics:
+  stuck_threshold: 10
+
+output:
+  dir: runs
