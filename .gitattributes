@@ -1,0 +1,6 @@
+# Normalise to LF in the working tree on every platform. Map files and traces
+# are compared byte-for-byte across runs and machines; a CRLF checkout would
+# silently change those bytes.
+* text=auto eol=lf
+*.map text eol=lf
+*.json text eol=lf
