@@ -1,0 +1,21 @@
+# Phase 1 reference experiment: independent A* on the hand-built warehouse map.
+name: phase1_astar
+seed: 42
+
+env:
+  map_kind: ascii
+  map_file: maps/warehouse_30x30.map
+  num_agents: 16
+  max_episode_steps: 256
+  collision_system: priority
+  on_target: nothing
+  obs_radius: 5
+
+planner:
+  name: a_star
+
+metrics:
+  stuck_threshold: 10
+
+output:
+  dir: runs

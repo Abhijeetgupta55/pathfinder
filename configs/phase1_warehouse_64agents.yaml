@@ -1,0 +1,22 @@
+# Congestion case: 64 agents in narrow warehouse aisles. Expect many collisions
+# and many stuck agents -- independent A* has no mechanism to resolve either.
+name: phase1_warehouse_64agents
+seed: 42
+
+env:
+  map_kind: ascii
+  map_file: maps/warehouse_30x30.map
+  num_agents: 64
+  max_episode_steps: 256
+  collision_system: priority
+  on_target: nothing
+  obs_radius: 5
+
+planner:
+  name: a_star
+
+metrics:
+  stuck_threshold: 10
+
+output:
+  dir: runs
