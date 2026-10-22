@@ -1,0 +1,37 @@
+# 5-instance smoke eval. Confirms the relocated working copy still runs the
+# full stack: toolbox evaluation -> MAPF-GPT weights -> pogema env -> metrics.
+# Same code path as configs/eval/reference_01_random.yaml, just tiny.
+environment:
+  name: Environment
+  with_animation: False
+  on_target: nothing
+  max_episode_steps: 128
+  observation_type: MAPF
+  collision_system: soft
+  obs_radius: 5
+  seed: 0
+  num_agents:
+    grid_search: [16]
+  map_name:
+    grid_search:
+      [
+        validation-random-seed-000,
+        validation-random-seed-001,
+        validation-random-seed-002,
+        validation-random-seed-003,
+        validation-random-seed-004,
+      ]
+
+algorithms:
+  MAPF-GPT-2M:
+    name: MAPF-GPT
+    parallel_backend: balanced_dask
+    num_process: 2
+    device: cpu
+    path_to_weights: hf_weights/model-2M.pt
+
+results_views:
+  TabularView1:
+    type: tabular
+    drop_keys: [seed, map_name]
+    print_results: True
