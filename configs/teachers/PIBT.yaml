@@ -1,0 +1,7 @@
+# PIBT teacher. Vendored reference implementation; seed drives tie-breaking.
+name: PIBT
+parallel_backend: balanced_dask
+num_process: 8
+solver_seed: 0
+max_timestep: 256
+check_plans: true

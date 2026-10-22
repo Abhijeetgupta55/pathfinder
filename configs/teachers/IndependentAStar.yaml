@@ -1,0 +1,7 @@
+# Baseline, NOT a teacher: every robot takes its own shortest path and ignores
+# the others. Plans collide by construction, so the plan checker is off and the
+# violations are recorded instead.
+name: IndependentAStar
+parallel_backend: balanced_dask
+num_process: 8
+check_plans: false

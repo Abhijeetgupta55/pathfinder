@@ -1,0 +1,7 @@
+# LaCAM teacher. Library built by MAPF-GPT's lacam/inference.py on first import.
+name: LaCAM
+parallel_backend: balanced_dask
+num_process: 8
+timeouts: [10.0]
+lacam_lib_path: third_party/MAPF-GPT/lacam/liblacam.so
+check_plans: true

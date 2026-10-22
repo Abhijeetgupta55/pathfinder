@@ -1,0 +1,8 @@
+# EECBS teacher. Bounded-suboptimal: w = 1.2, 60 s per puzzle.
+name: EECBS
+parallel_backend: balanced_dask
+num_process: 8
+binary: third_party/EECBS/eecbs
+time_limit: 60.0
+suboptimality: 1.2
+check_plans: true
