@@ -8,3 +8,5 @@ __pycache__/
 build/
 dist/
 .pytest_cache/
+# LaCAM's shared library writes this next to the working directory.
+lacam_log.txt
