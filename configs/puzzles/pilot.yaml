@@ -1,0 +1,41 @@
+# Pilot puzzle set: the shared instances every teacher is run on.
+#
+# 34 mazes + 33 random maps x 3 robot counts x 1 instance seed = 201 instances.
+# 200 was asked for; 200 is not divisible by the three robot counts, so the grid
+# is kept balanced at 201 rather than skewing coverage to hit a round number.
+#
+# Map seeds are reserved ranges well clear of the low seeds behind MAPF-GPT's
+# validation maps, and the build additionally rejects any map whose hash matches
+# one of theirs. Each range leaves room above `count` for rejected candidates.
+name: pilot
+
+maps:
+  maze:
+    count: 34
+    size_min: 17
+    size_max: 21
+    # MazeGenerator rounds each dimension up to odd, so sizes land on 17/19/21 in
+    # both dimensions -- the same distribution as MAPF-GPT's validation mazes.
+    wall_components_min: 4
+    wall_components_max: 8
+    map_seed_start: 1000000
+  random:
+    count: 33
+    size_min: 17
+    size_max: 21
+    map_seed_start: 2000000
+
+instances:
+  num_agents: [16, 24, 32]
+  instance_seeds: [0]
+  # How many extra reserved map seeds may be drawn when a candidate is rejected.
+  max_regenerations: 200
+
+# Held fixed for every teacher, so the only thing that differs between runs is
+# the teacher itself.
+environment:
+  on_target: nothing
+  collision_system: soft
+  observation_type: MAPF
+  obs_radius: 5
+  max_episode_steps: 256

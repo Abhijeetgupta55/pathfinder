@@ -1,0 +1,37 @@
+{
+  "name": "pilot",
+  "maps": {
+    "maze": {
+      "count": 34,
+      "size_min": 17,
+      "size_max": 21,
+      "wall_components_min": 4,
+      "wall_components_max": 8,
+      "map_seed_start": 1000000
+    },
+    "random": {
+      "count": 33,
+      "size_min": 17,
+      "size_max": 21,
+      "map_seed_start": 2000000
+    }
+  },
+  "instances": {
+    "num_agents": [
+      16,
+      24,
+      32
+    ],
+    "instance_seeds": [
+      0
+    ],
+    "max_regenerations": 200
+  },
+  "environment": {
+    "on_target": "nothing",
+    "collision_system": "soft",
+    "observation_type": "MAPF",
+    "obs_radius": 5,
+    "max_episode_steps": 256
+  }
+}

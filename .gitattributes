@@ -4,5 +4,3 @@
 # fail under bash with a bad interpreter error.
 * text=auto eol=lf
 *.sh text eol=lf
-*.map text eol=lf
-*.json text eol=lf

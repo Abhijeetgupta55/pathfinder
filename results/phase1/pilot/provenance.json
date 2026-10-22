@@ -1,0 +1,68 @@
+{
+  "created_utc": "2026-10-22T05:08:07+00:00",
+  "repo": {
+    "commit": "6d830f09249910c126eaec163060f07f9ffe6db1",
+    "dirty": true
+  },
+  "third_party": {
+    "MAPF-GPT": {
+      "name": "MAPF-GPT",
+      "url": "https://github.com/Cognitive-AI-Systems/MAPF-GPT.git",
+      "commit": "842384ee18902b8e7c880c3f90c5fc8098520522",
+      "mode": "clone",
+      "path": "third_party/MAPF-GPT",
+      "checked_out_commit": "842384ee18902b8e7c880c3f90c5fc8098520522",
+      "dirty": true,
+      "present": true
+    },
+    "EECBS": {
+      "name": "EECBS",
+      "url": "https://github.com/Jiaoyang-Li/EECBS.git",
+      "commit": "06ec70585dc4ad73177580a4ef91138335fd4d24",
+      "mode": "clone",
+      "path": "third_party/EECBS",
+      "checked_out_commit": "06ec70585dc4ad73177580a4ef91138335fd4d24",
+      "dirty": false,
+      "present": true
+    },
+    "pypibt": {
+      "name": "pypibt",
+      "url": "https://github.com/Kei18/pypibt.git",
+      "commit": "a3c97f60413c6619a29a5022969896bc54877edc",
+      "mode": "vendored",
+      "path": "src/teach/vendor/pypibt",
+      "present": false
+    }
+  },
+  "package_versions": {
+    "pogema": "1.4.0",
+    "pogema-toolbox": "0.1.1",
+    "torch": "2.1.2",
+    "numpy": "1.26.4",
+    "pydantic": "1.9.1",
+    "pyarrow": "25.0.1"
+  },
+  "torch_build": {
+    "installed": true,
+    "version": "2.1.2+cu121",
+    "cuda_version": "12.1",
+    "cuda_available": true,
+    "device_count": 1
+  },
+  "python_version": "3.10.12",
+  "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+  "pip_freeze_file": "pip_freeze.txt",
+  "seeds": {
+    "map_seed_starts": {
+      "maze": 1000000,
+      "random": 2000000
+    },
+    "instance_seeds": [
+      0
+    ]
+  },
+  "extra": {
+    "config_path": "/root/pathfinder/configs/puzzles/pilot.yaml",
+    "out_dir": "/root/pathfinder/runs/phase1/pilot"
+  }
+}
