@@ -126,7 +126,7 @@ def test_starts_and_goals_are_distinct_and_separate(small_config, small_maps):
     settings = environment_settings(small_config)
     for spec in small_maps:
         for num_agents in small_config.num_agents:
-            for seed in small_config.instance_seeds:
+            for seed in small_config.seeds_by_robot_count[num_agents]:
                 layout = instantiate(spec.grid, num_agents, seed, settings)
                 assert layout_violations(layout, num_agents) == [], (
                     f"{spec.name} / {num_agents} agents / seed {seed}"
@@ -378,3 +378,103 @@ def test_pilot_config_is_valid():
     config = load_config(PILOT_CONFIG)
     assert config.name == "pilot"
     assert set(config.kinds) == {"maze", "random"}
+
+
+# --- nesting: the full set must not be three readings of one sample ---------
+
+FULL_CONFIG = REPO_ROOT / "configs" / "puzzles" / "full.yaml"
+
+
+def test_pilot_is_nested_and_says_so():
+    """The pilot shares one seed across robot counts, so it IS nested."""
+    assert load_config(PILOT_CONFIG).is_nested is True
+
+
+def test_full_set_is_not_nested():
+    config = load_config(FULL_CONFIG)
+    assert config.is_nested is False
+    seeds = [config.seeds_by_robot_count[n] for n in config.num_agents]
+    assert len(set(seeds)) == len(seeds), "each robot count needs its own seed"
+
+
+def test_full_set_sizing():
+    config = load_config(FULL_CONFIG)
+    assert config.num_maps == 400
+    assert config.num_instances == 1200
+    assert config.kinds["maze"].count == config.kinds["random"].count, "50/50 split"
+
+
+def test_full_set_map_seeds_are_disjoint_from_the_pilot():
+    pilot, full = load_config(PILOT_CONFIG), load_config(FULL_CONFIG)
+    for kind in ("maze", "random"):
+        p, f = pilot.kinds[kind], full.kinds[kind]
+        pilot_span = range(p.map_seed_start,
+                           p.map_seed_start + p.count + pilot.max_regenerations)
+        full_span = range(f.map_seed_start,
+                          f.map_seed_start + f.count + full.max_regenerations)
+        assert not (set(pilot_span) & set(full_span)), f"{kind} seed ranges overlap"
+
+
+def test_sharing_seeds_across_robot_counts_is_rejected():
+    bad = {**SMALL, "instances": {"num_agents": [16, 24],
+                                  "seeds_by_robot_count": {16: [7], 24: [7]},
+                                  "max_regenerations": 10}}
+    with pytest.raises(PuzzleError, match="same seeds, which makes the instances nested"):
+        parse_config(bad)
+
+
+def test_declaring_both_seed_forms_is_rejected():
+    bad = {**SMALL, "instances": {"num_agents": [16], "instance_seeds": [0],
+                                  "seeds_by_robot_count": {16: [1]}}}
+    with pytest.raises(PuzzleError, match="exactly one of"):
+        parse_config(bad)
+
+
+def test_missing_robot_count_in_seed_map_is_rejected():
+    bad = {**SMALL, "instances": {"num_agents": [16, 24],
+                                  "seeds_by_robot_count": {16: [1]}}}
+    with pytest.raises(PuzzleError, match="missing robot count 24"):
+        parse_config(bad)
+
+
+def test_distinct_seeds_actually_break_the_prefix_relationship():
+    """The real check: a 16-robot layout must not be the head of the 24-robot one.
+
+    This is what nesting means in practice, and it is why bootstrapping over
+    instances rather than maps would understate the variance.
+    """
+    config = parse_config({
+        **SMALL,
+        "maps": {"random": {"count": 2, "size_min": 17, "size_max": 21,
+                            "map_seed_start": 960_000}},
+        "instances": {"num_agents": [16, 24],
+                      "seeds_by_robot_count": {16: [5000016], 24: [5000024]},
+                      "max_regenerations": 20},
+    })
+    maps, _ = generate_maps(config)
+    settings = environment_settings(config)
+    for spec in maps:
+        small = instantiate(spec.grid, 16, 5000016, settings)
+        large = instantiate(spec.grid, 24, 5000024, settings)
+        assert list(large.starts[:16]) != list(small.starts), (
+            f"{spec.name}: 16-robot instance is a prefix of the 24-robot one"
+        )
+
+
+def test_shared_seeds_do_produce_the_prefix_relationship():
+    """Confirms the test above is detecting something real, not always true."""
+    config = parse_config({
+        **SMALL,
+        "maps": {"random": {"count": 2, "size_min": 17, "size_max": 21,
+                            "map_seed_start": 970_000}},
+        "instances": {"num_agents": [16, 24], "instance_seeds": [11],
+                      "max_regenerations": 20},
+    })
+    maps, _ = generate_maps(config)
+    settings = environment_settings(config)
+    nested_count = sum(
+        list(instantiate(s.grid, 24, 11, settings).starts[:16])
+        == list(instantiate(s.grid, 16, 11, settings).starts)
+        for s in maps
+    )
+    assert nested_count == len(maps), "a shared seed should nest every map"

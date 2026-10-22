@@ -1,0 +1,31 @@
+# Fixed evaluation subset -- IDENTICAL instances for every model compared.
+# Derived from third_party/MAPF-GPT/eval_configs/03-warehouse @842384e, keeping the
+# shipped environment settings (max_episode_steps 128, on_target nothing,
+# collision_system soft, observation_type MAPF) and selecting a subset.
+# algorithms is filled by src/teach/run_eval.py so one config serves all models.
+environment:
+  name: Environment
+  with_animation: false
+  on_target: nothing
+  max_episode_steps: 128
+  observation_type: MAPF
+  collision_system: soft
+  obs_radius: 5
+  map_name:
+    grid_search:
+    - wfi_warehouse
+  num_agents:
+    grid_search:
+    - 32
+    - 96
+  seed:
+    grid_search:
+    - 0
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    - 7
+algorithms: {}

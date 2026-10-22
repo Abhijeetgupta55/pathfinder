@@ -73,7 +73,11 @@ class PuzzleSetConfig:
     name: str
     kinds: dict[MapKind, MapKindConfig]
     num_agents: tuple[int, ...]
-    instance_seeds: tuple[int, ...]
+    #: Instance seeds per robot count. Giving each robot count its own seed is
+    #: what breaks nesting: pogema places robots by shuffling the free cells
+    #: with the instance seed and taking the first N, so a shared seed makes the
+    #: 16-robot instance literally the first 16 robots of the 32-robot one.
+    seeds_by_robot_count: dict[int, tuple[int, ...]]
     environment: EnvironmentConfig
     #: How many extra map seeds may be drawn when a candidate map is rejected.
     max_regenerations: int
@@ -84,7 +88,15 @@ class PuzzleSetConfig:
 
     @property
     def num_instances(self) -> int:
-        return self.num_maps * len(self.num_agents) * len(self.instance_seeds)
+        return self.num_maps * sum(
+            len(self.seeds_by_robot_count[n]) for n in self.num_agents
+        )
+
+    @property
+    def is_nested(self) -> bool:
+        """True when robot counts share seeds, so smaller sets are prefixes."""
+        seeds = [tuple(self.seeds_by_robot_count[n]) for n in self.num_agents]
+        return len(set(seeds)) == 1 and len(seeds) > 1
 
 
 @dataclass(frozen=True)
@@ -167,15 +179,56 @@ def parse_config(data: Mapping[str, Any]) -> PuzzleSetConfig:
 
     instances = dict(_take(remaining, "instances", dict, "config"))
     num_agents = tuple(_take(instances, "num_agents", list, "instances"))
-    instance_seeds = tuple(_take(instances, "instance_seeds", list, "instances"))
+    shared_seeds = _take(instances, "instance_seeds", list, "instances", None)
+    per_count = _take(instances, "seeds_by_robot_count", dict, "instances", None)
     max_regenerations = _take(instances, "max_regenerations", int, "instances", 200)
     _reject_extra(instances, "instances")
     if not num_agents or not all(isinstance(n, int) and n > 0 for n in num_agents):
         raise PuzzleError(f"instances.num_agents: expected positive ints, got {num_agents}")
-    if not instance_seeds or not all(isinstance(s, int) and s >= 0 for s in instance_seeds):
+
+    if (shared_seeds is None) == (per_count is None):
         raise PuzzleError(
-            f"instances.instance_seeds: expected non-negative ints, got {instance_seeds}"
+            "instances: give exactly one of 'instance_seeds' (shared across robot "
+            "counts, which makes instances nested) or 'seeds_by_robot_count' "
+            "(one seed list per robot count, which does not)"
         )
+
+    if shared_seeds is not None:
+        if not shared_seeds or not all(
+            isinstance(s, int) and s >= 0 for s in shared_seeds
+        ):
+            raise PuzzleError(
+                f"instances.instance_seeds: expected non-negative ints, got {shared_seeds}"
+            )
+        seeds_by_robot_count = {n: tuple(shared_seeds) for n in num_agents}
+    else:
+        seeds_by_robot_count = {}
+        for count in num_agents:
+            if count not in per_count:
+                raise PuzzleError(
+                    f"instances.seeds_by_robot_count: missing robot count {count}"
+                )
+            values = per_count[count]
+            if not isinstance(values, list) or not values or not all(
+                isinstance(s, int) and s >= 0 for s in values
+            ):
+                raise PuzzleError(
+                    f"instances.seeds_by_robot_count[{count}]: expected a non-empty "
+                    f"list of non-negative ints, got {values}"
+                )
+            seeds_by_robot_count[count] = tuple(values)
+        extra = set(per_count) - set(num_agents)
+        if extra:
+            raise PuzzleError(
+                f"instances.seeds_by_robot_count: robot count(s) {sorted(extra)} "
+                "are not in num_agents"
+            )
+        if len({tuple(v) for v in seeds_by_robot_count.values()}) == 1 and len(num_agents) > 1:
+            raise PuzzleError(
+                "instances.seeds_by_robot_count: every robot count was given the "
+                "same seeds, which makes the instances nested; use distinct seeds "
+                "or declare instance_seeds instead"
+            )
 
     env = dict(_take(remaining, "environment", dict, "config"))
     environment = EnvironmentConfig(
@@ -193,7 +246,7 @@ def parse_config(data: Mapping[str, Any]) -> PuzzleSetConfig:
         name=name,
         kinds=kinds,
         num_agents=num_agents,
-        instance_seeds=instance_seeds,
+        seeds_by_robot_count=seeds_by_robot_count,
         environment=environment,
         max_regenerations=max_regenerations,
     )

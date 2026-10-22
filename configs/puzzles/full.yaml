@@ -1,0 +1,46 @@
+# Full puzzle set: 400 maps x 3 robot counts = 1200 puzzles.
+#
+# Sizing, from the measured pilot timings (201 puzzles, 8 dask workers):
+#   LaCAM  10.4 s/puzzle  -> 1200 * 10.4 / 8 ~=  26 min   (the bottleneck;
+#                             lacam3 is anytime and spends its whole budget)
+#   EECBS   2.9 s/puzzle  -> 1200 *  2.9 / 8 ~=   7 min   (worst cell maze/32
+#                             at 15.6 s, so allow ~20 min)
+#   PIBT    0.2 s/puzzle  -> under a minute
+# Comfortably inside the ~6 h budget, so 400 maps is kept rather than stretched.
+#
+# Map seeds are disjoint from the pilot's 1_000_000 / 2_000_000 ranges.
+name: full
+
+maps:
+  maze:
+    count: 200
+    size_min: 17
+    size_max: 21
+    wall_components_min: 4
+    wall_components_max: 8
+    map_seed_start: 3000000
+  random:
+    count: 200
+    size_min: 17
+    size_max: 21
+    map_seed_start: 4000000
+
+instances:
+  num_agents: [16, 24, 32]
+  # Each robot count gets its OWN seed, which is what stops the instances being
+  # nested. pogema places robots by shuffling the free cells with the instance
+  # seed and taking the first N, so a shared seed would make the 16-robot
+  # instance literally the first 16 robots of the 32-robot one -- three readings
+  # of one sample rather than three samples.
+  seeds_by_robot_count:
+    16: [5000016]
+    24: [5000024]
+    32: [5000032]
+  max_regenerations: 400
+
+environment:
+  on_target: nothing
+  collision_system: soft
+  observation_type: MAPF
+  obs_radius: 5
+  max_episode_steps: 256

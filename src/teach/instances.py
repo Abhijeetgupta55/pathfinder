@@ -101,7 +101,7 @@ def iter_instances(
     """Every instance the config describes, in a fixed order."""
     for map_spec in maps:
         for num_agents in config.num_agents:
-            for seed in config.instance_seeds:
+            for seed in config.seeds_by_robot_count[num_agents]:
                 yield InstanceSpec(map_spec.name, num_agents, seed)
 
 
@@ -130,7 +130,7 @@ def check_map(
     settings = environment_settings(config)
     problems: list[str] = []
     for num_agents in config.num_agents:
-        for seed in config.instance_seeds:
+        for seed in config.seeds_by_robot_count[num_agents]:
             try:
                 layout = instantiate(map_spec.grid, num_agents, seed, settings)
             except Exception as exc:  # pogema raises when it cannot place robots
@@ -144,15 +144,38 @@ def check_map(
 
 
 def build_evaluation_config(
-    config: PuzzleSetConfig, maps: Sequence[MapSpec]
+    config: PuzzleSetConfig,
+    maps: Sequence[MapSpec],
+    num_agents: int | None = None,
 ) -> dict[str, Any]:
     """The pogema-toolbox evaluation YAML for this puzzle set.
 
-    ``algorithms`` is left empty on purpose: Phase 2's runner injects exactly one
-    teacher, so the same instance config drives all three without edits.
+    The toolbox builds instances as the cross product of its grid_search fields,
+    which cannot express "a different seed for each robot count". So when robot
+    counts have distinct seeds, one config is emitted **per robot count**, each
+    with a single-valued ``num_agents`` and its own seed list. Passing
+    ``num_agents`` selects which one to build.
+
+    ``algorithms`` is left empty on purpose: the runner injects exactly one
+    teacher, so the same instance config drives all of them without edits.
     """
     if not maps:
         raise PuzzleError("cannot build an evaluation config with no maps")
+
+    if num_agents is None:
+        if len(config.num_agents) > 1 and not config.is_nested:
+            raise PuzzleError(
+                "this puzzle set gives each robot count its own seed, so there is "
+                "no single evaluation config; pass num_agents to build one per count"
+            )
+        counts = list(config.num_agents)
+        seeds = list(config.seeds_by_robot_count[counts[0]])
+    else:
+        if num_agents not in config.seeds_by_robot_count:
+            raise PuzzleError(f"robot count {num_agents} is not in this puzzle set")
+        counts = [num_agents]
+        seeds = list(config.seeds_by_robot_count[num_agents])
+
     env = config.environment
     return {
         "environment": {
@@ -163,8 +186,8 @@ def build_evaluation_config(
             "observation_type": env.observation_type,
             "obs_radius": env.obs_radius,
             "max_episode_steps": env.max_episode_steps,
-            "num_agents": {"grid_search": list(config.num_agents)},
-            "seed": {"grid_search": list(config.instance_seeds)},
+            "num_agents": {"grid_search": counts},
+            "seed": {"grid_search": seeds},
             "map_name": {"grid_search": [m.name for m in maps]},
         },
         "algorithms": {},
@@ -179,9 +202,10 @@ def summarise_counts(
     for map_spec in maps:
         by_kind[map_spec.kind] = by_kind.get(map_spec.kind, 0) + 1
 
-    per_agents = len(config.instance_seeds)
     table = {
-        kind: {n: count * per_agents for n in config.num_agents}
+        kind: {
+            n: count * len(config.seeds_by_robot_count[n]) for n in config.num_agents
+        }
         for kind, count in by_kind.items()
     }
     return {

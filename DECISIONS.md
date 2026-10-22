@@ -10,3 +10,36 @@ One line per judgement call made without stopping to ask, newest last.
   copy at the same time. Merged by hand: kept the third-party pin paragraph from
   the Windows edit and the evaluation-device rule from the WSL commit. The WSL
   copy at `~/pathfinder` is canonical from here on; `A:\pathfinder` is stale.
+- **2026-10-22** The audit took each robot's goal to be its final executed
+  position. Correct only for finished episodes: a jammed robot's goal became
+  wherever it stopped, flattering both its cost and its lower bound (the A*
+  baseline read 1.41x instead of 12.04x). Goals now come from rebuilding the
+  instance, and rebuilt starts are asserted against the logged ones.
+- **2026-10-22** **The shared solved set is biased toward easy puzzles.** On the
+  201-puzzle pilot all three teachers solved 133 (66.2%), and PIBT is the binding
+  constraint in every single cell: it fails crowded mazes (32.4% shared at
+  maze/32 against 78.8% at random/32). The shared set is therefore 46 maze / 87
+  random, i.e. 35/65, even though the puzzle set is 50/50 by map. Every
+  comparative number is computed on the shared set anyway, because scoring each
+  teacher on its own self-selected puzzles would flatter the weakest teacher
+  most -- but the shared set is easier than the full set, so absolute SoC ratios
+  on it understate how hard the full distribution is. Per-teacher solved% is
+  reported beside every ratio so the selection stays visible. The full set keeps
+  the 50/50 maze/random mix regardless.
+- **2026-10-22** Evaluation device is **cuda** (GeForce MX450 through WSL2), by
+  measurement: 4.28 s/episode against 61.7 s on CPU for MAPF-GPT-2M at 32 robots.
+  Caveat: the CPU figure was taken while the teachers were saturating all cores,
+  so it is pessimistic. The margin is 14.4x, far too large for the contention to
+  flip the choice, and what actually matters for the protocol is that every
+  learned model uses the *same* device, which they do.
+- **2026-10-22** Full puzzle set sized at 400 maps x 3 robot counts = 1200
+  puzzles from the measured pilot timings (LaCAM at 10.4 s/puzzle is the
+  bottleneck). Actual: all three teachers finished in about 2 h against the ~6 h
+  budget. Three candidate maze seeds were rejected for hashing equal to a
+  MAPF-GPT evaluation map, so the guard against training on their test set is
+  not theoretical.
+- **2026-10-22** Evaluation subset is 256 instances per model (01-random 16 maps
+  x {16,32,64}; 02-mazes likewise; 03-warehouse seeds 0-7 x {32,96}; 05-puzzles
+  16 maps x 3 seeds x {2,3,4}), keeping each set's shipped max_episode_steps of
+  128. At ~15 min/model on GPU this fits the 90-minute cap with room, so no maps
+  were cut.

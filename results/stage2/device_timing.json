@@ -1,0 +1,75 @@
+{
+  "model": "2M",
+  "num_agents": 32,
+  "max_episode_steps": 128,
+  "measurements": {
+    "cuda": {
+      "device": "cuda",
+      "available": true,
+      "episodes": 3,
+      "seconds_per_episode": [
+        6.3022105769996415,
+        3.323585603997344,
+        3.2030442979994405
+      ],
+      "mean_seconds": 4.276280159665475,
+      "total_seconds": 12.828840478996426,
+      "results": [
+        {
+          "map_name": "validation-random-seed-000",
+          "CSR": 1.0,
+          "ISR": 1.0,
+          "ep_length": 32
+        },
+        {
+          "map_name": "validation-random-seed-001",
+          "CSR": 1.0,
+          "ISR": 1.0,
+          "ep_length": 44
+        },
+        {
+          "map_name": "validation-random-seed-002",
+          "CSR": 1.0,
+          "ISR": 1.0,
+          "ep_length": 35
+        }
+      ],
+      "gpu_name": "NVIDIA GeForce MX450",
+      "torch_version": "2.1.2+cu121"
+    },
+    "cpu": {
+      "device": "cpu",
+      "available": true,
+      "episodes": 3,
+      "seconds_per_episode": [
+        66.60050020400013,
+        66.1738710369973,
+        52.43556658200032
+      ],
+      "mean_seconds": 61.736645940999246,
+      "total_seconds": 185.20993782299774,
+      "results": [
+        {
+          "map_name": "validation-random-seed-000",
+          "CSR": 1.0,
+          "ISR": 1.0,
+          "ep_length": 32
+        },
+        {
+          "map_name": "validation-random-seed-001",
+          "CSR": 1.0,
+          "ISR": 1.0,
+          "ep_length": 52
+        },
+        {
+          "map_name": "validation-random-seed-002",
+          "CSR": 1.0,
+          "ISR": 1.0,
+          "ep_length": 35
+        }
+      ]
+    }
+  },
+  "chosen_device": "cuda",
+  "speedup_vs_cpu": 14.436997492191619
+}

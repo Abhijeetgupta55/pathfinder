@@ -1,0 +1,40 @@
+# Fixed evaluation subset -- IDENTICAL instances for every model compared.
+# Derived from third_party/MAPF-GPT/eval_configs/02-mazes @842384e, keeping the
+# shipped environment settings (max_episode_steps 128, on_target nothing,
+# collision_system soft, observation_type MAPF) and selecting a subset.
+# algorithms is filled by src/teach/run_eval.py so one config serves all models.
+environment:
+  name: Environment
+  with_animation: false
+  on_target: nothing
+  max_episode_steps: 128
+  observation_type: MAPF
+  collision_system: soft
+  obs_radius: 5
+  map_name:
+    grid_search:
+    - validation-mazes-seed-000
+    - validation-mazes-seed-001
+    - validation-mazes-seed-002
+    - validation-mazes-seed-003
+    - validation-mazes-seed-004
+    - validation-mazes-seed-005
+    - validation-mazes-seed-006
+    - validation-mazes-seed-007
+    - validation-mazes-seed-008
+    - validation-mazes-seed-009
+    - validation-mazes-seed-010
+    - validation-mazes-seed-011
+    - validation-mazes-seed-012
+    - validation-mazes-seed-013
+    - validation-mazes-seed-014
+    - validation-mazes-seed-015
+  num_agents:
+    grid_search:
+    - 16
+    - 32
+    - 64
+  seed:
+    grid_search:
+    - 0
+algorithms: {}

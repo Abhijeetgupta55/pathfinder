@@ -1,0 +1,40 @@
+# Fixed evaluation subset -- IDENTICAL instances for every model compared.
+# Derived from third_party/MAPF-GPT/eval_configs/01-random @842384e, keeping the
+# shipped environment settings (max_episode_steps 128, on_target nothing,
+# collision_system soft, observation_type MAPF) and selecting a subset.
+# algorithms is filled by src/teach/run_eval.py so one config serves all models.
+environment:
+  name: Environment
+  with_animation: false
+  on_target: nothing
+  max_episode_steps: 128
+  observation_type: MAPF
+  collision_system: soft
+  obs_radius: 5
+  map_name:
+    grid_search:
+    - validation-random-seed-000
+    - validation-random-seed-001
+    - validation-random-seed-002
+    - validation-random-seed-003
+    - validation-random-seed-004
+    - validation-random-seed-005
+    - validation-random-seed-006
+    - validation-random-seed-007
+    - validation-random-seed-008
+    - validation-random-seed-009
+    - validation-random-seed-010
+    - validation-random-seed-011
+    - validation-random-seed-012
+    - validation-random-seed-013
+    - validation-random-seed-014
+    - validation-random-seed-015
+  num_agents:
+    grid_search:
+    - 16
+    - 32
+    - 64
+  seed:
+    grid_search:
+    - 0
+algorithms: {}

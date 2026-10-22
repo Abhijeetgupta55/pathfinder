@@ -1,0 +1,2854 @@
+{
+  "maps_per_kind": {
+    "maze": 200,
+    "random": 200
+  },
+  "instances_per_kind_and_agents": {
+    "maze": {
+      "16": 200,
+      "24": 200,
+      "32": 200
+    },
+    "random": {
+      "16": 200,
+      "24": 200,
+      "32": 200
+    }
+  },
+  "total_maps": 400,
+  "total_instances": 1200,
+  "maps": [
+    {
+      "name": "teach-maze-seed-3000000",
+      "kind": "maze",
+      "map_seed": 3000000,
+      "height": 19,
+      "width": 21
+    },
+    {
+      "name": "teach-maze-seed-3000001",
+      "kind": "maze",
+      "map_seed": 3000001,
+      "height": 21,
+      "width": 19
+    },
+    {
+      "name": "teach-maze-seed-3000002",
+      "kind": "maze",
+      "map_seed": 3000002,
+      "height": 17,
+      "width": 21
+    },
+    {
+      "name": "teach-maze-seed-3000003",
+      "kind": "maze",
+      "map_seed": 3000003,
+      "height": 21,
+      "width": 21
+    },
+    {
+      "name": "teach-maze-seed-3000004",
+      "kind": "maze",
+      "map_seed": 3000004,
+      "height": 21,
+      "width": 21
+    },
+    {
+      "name": "teach-maze-seed-3000005",
+      "kind": "maze",
+      "map_seed": 3000005,
+      "height": 19,
+      "width": 21
+    },
+    {
+      "name": "teach-maze-seed-3000006",
+      "kind": "maze",
+      "map_seed": 3000006,
+      "height": 21,
+      "width": 17
+    },
+    {
+      "name": "teach-maze-seed-3000007",
+      "kind": "maze",
+      "map_seed": 3000007,
+      "height": 21,
+      "width": 19
+    },
+    {
+      "name": "teach-maze-seed-3000008",
+      "kind": "maze",
+      "map_seed": 3000008,
+      "height": 19,
+      "width": 17
+    },
+    {
+      "name": "teach-maze-seed-3000009",
+      "kind": "maze",
+      "map_seed": 3000009,
+      "height": 17,
+      "width": 17
+    },
+    {
+      "name": "teach-maze-seed-3000010",
+      "kind": "maze",
+      "map_seed": 3000010,
+      "height": 21,
+      "width": 19
+    },
+    {
+      "name": "teach-maze-seed-3000011",
+      "kind": "maze",
+      "map_seed": 3000011,
+      "height": 19,
+      "width": 19
+    },
+    {
+      "name": "teach-maze-seed-3000012",
+      "kind": "maze",
+      "map_seed": 3000012,
+      "height": 21,
+      "width": 19
+    },
+    {
+      "name": "teach-maze-seed-3000013",
+      "kind": "maze",
+      "map_seed": 3000013,
+      "height": 19,
+      "width": 17
+    },
+    {
+      "name": "teach-maze-seed-3000014",
+      "kind": "maze",
+      "map_seed": 3000014,
+      "height": 19,
+      "width": 17
+    },
+    {
+      "name": "teach-maze-seed-3000015",
+      "kind": "maze",
+      "map_seed": 3000015,
+      "height": 19,
+      "width": 21
+    },
+    {
+      "name": "teach-maze-seed-3000016",
+      "kind": "maze",
+      "map_seed": 3000016,
+      "height": 21,
+      "width": 21
+    },
+    {
+      "name": "teach-maze-seed-3000017",
+      "kind": "maze",
+      "map_seed": 3000017,
+      "height": 19,
+      "width": 19
+    },
+    {
+      "name": "teach-maze-seed-3000018",
+      "kind": "maze",
+      "map_seed": 3000018,
+      "height": 17,
+      "width": 21
+    },
+    {
+      "name": "teach-maze-seed-3000019",
+      "kind": "maze",
+      "map_seed": 3000019,
+      "height": 19,
+      "width": 19
+    },
+    {
+      "name": "teach-maze-seed-3000020",
+      "kind": "maze",
+      "map_seed": 3000020,
+      "height": 19,
+      "width": 19
+    },
+    {
+      "name": "teach-maze-seed-3000021",
+      "kind": "maze",
+      "map_seed": 3000021,
+      "height": 21,
+      "width": 17
+    },
+    {
+      "name": "teach-maze-seed-3000022",
+      "kind": "maze",
+      "map_seed": 3000022,
+      "height": 19,
+      "width": 21
+    },
+    {
+      "name": "teach-maze-seed-3000023",
+      "kind": "maze",
+      "map_seed": 3000023,
+      "height": 21,
+      "width": 17
+    },
+    {
+      "name": "teach-maze-seed-3000024",
+      "kind": "maze",
+      "map_seed": 3000024,
+      "height": 21,
+      "width": 17
+    },
+    {
+      "name": "teach-maze-seed-3000025",
+      "kind": "maze",
+      "map_seed": 3000025,
+      "height": 19,
+      "width": 17
+    },
+    {
+      "name": "teach-maze-seed-3000026",
+      "kind": "maze",
+      "map_seed": 3000026,
+      "height": 17,
+      "width": 19
+    },
+    {
+      "name": "teach-maze-seed-3000027",
+      "kind": "maze",
+      "map_seed": 3000027,
+      "height": 19,
+      "width": 19
+    },
+    {
+      "name": "teach-maze-seed-3000028",
+      "kind": "maze",
+      "map_seed": 3000028,
+      "height": 21,
+      "width": 19
+    },
+    {
+      "name": "teach-maze-seed-3000029",
+      "kind": "maze",
+      "map_seed": 3000029,
+      "height": 21,
+      "width": 21
+    },
+    {
+      "name": "teach-maze-seed-3000030",
+      "kind": "maze",
+      "map_seed": 3000030,
+      "height": 19,
+      "width": 21
+    },
+    {
+      "name": "teach-maze-seed-3000031",
+      "kind": "maze",
+      "map_seed": 3000031,
+      "height": 21,
+      "width": 19
+    },
+    {
+      "name": "teach-maze-seed-3000032",
+      "kind": "maze",
+      "map_seed": 3000032,
+      "height": 21,
+      "width": 21
+    },
+    {
+      "name": "teach-maze-seed-3000033",
+      "kind": "maze",
+      "map_seed": 3000033,
+      "height": 19,
+      "width": 19
+    },
+    {
+      "name": "teach-maze-seed-3000034",
+      "kind": "maze",
+      "map_seed": 3000034,
+      "height": 17,
+      "width": 21
+    },
+    {
+      "name": "teach-maze-seed-3000035",
+      "kind": "maze",
+      "map_seed": 3000035,
+      "height": 17,
+      "width": 19
+    },
+    {
+      "name": "teach-maze-seed-3000036",
+      "kind": "maze",
+      "map_seed": 3000036,
+      "height": 21,
+      "width": 19
+    },
+    {
+      "name": "teach-maze-seed-3000037",
+      "kind": "maze",
+      "map_seed": 3000037,
+      "height": 19,
+      "width": 21
+    },
+    {
+      "name": "teach-maze-seed-3000038",
+      "kind": "maze",
+      "map_seed": 3000038,
+      "height": 21,
+      "width": 17
+    },
+    {
+      "name": "teach-maze-seed-3000039",
+      "kind": "maze",
+      "map_seed": 3000039,
+      "height": 19,
+      "width": 17
+    },
+    {
+      "name": "teach-maze-seed-3000040",
+      "kind": "maze",
+      "map_seed": 3000040,
+      "height": 19,
+      "width": 21
+    },
+    {
+      "name": "teach-maze-seed-3000041",
+      "kind": "maze",
+      "map_seed": 3000041,
+      "height": 19,
+      "width": 19
+    },
+    {
+      "name": "teach-maze-seed-3000042",
+      "kind": "maze",
+      "map_seed": 3000042,
+      "height": 19,
+      "width": 21
+    },
+    {
+      "name": "teach-maze-seed-3000043",
+      "kind": "maze",
+      "map_seed": 3000043,
+      "height": 19,
+      "width": 21
+    },
+    {
+      "name": "teach-maze-seed-3000044",
+      "kind": "maze",
+      "map_seed": 3000044,
+      "height": 21,
+      "width": 19
+    },
+    {
+      "name": "teach-maze-seed-3000045",
+      "kind": "maze",
+      "map_seed": 3000045,
+      "height": 19,
+      "width": 21
+    },
+    {
+      "name": "teach-maze-seed-3000046",
+      "kind": "maze",
+      "map_seed": 3000046,
+      "height": 19,
+      "width": 21
+    },
+    {
+      "name": "teach-maze-seed-3000047",
+      "kind": "maze",
+      "map_seed": 3000047,
+      "height": 19,
+      "width": 17
+    },
+    {
+      "name": "teach-maze-seed-3000048",
+      "kind": "maze",
+      "map_seed": 3000048,
+      "height": 17,
+      "width": 21
+    },
+    {
+      "name": "teach-maze-seed-3000049",
+      "kind": "maze",
+      "map_seed": 3000049,
+      "height": 17,
+      "width": 21
+    },
+    {
+      "name": "teach-maze-seed-3000050",
+      "kind": "maze",
+      "map_seed": 3000050,
+      "height": 19,
+      "width": 19
+    },
+    {
+      "name": "teach-maze-seed-3000051",
+      "kind": "maze",
+      "map_seed": 3000051,
+      "height": 19,
+      "width": 21
+    },
+    {
+      "name": "teach-maze-seed-3000052",
+      "kind": "maze",
+      "map_seed": 3000052,
+      "height": 19,
+      "width": 21
+    },
+    {
+      "name": "teach-maze-seed-3000053",
+      "kind": "maze",
+      "map_seed": 3000053,
+      "height": 21,
+      "width": 17
+    },
+    {
+      "name": "teach-maze-seed-3000054",
+      "kind": "maze",
+      "map_seed": 3000054,
+      "height": 19,
+      "width": 21
+    },
+    {
+      "name": "teach-maze-seed-3000055",
+      "kind": "maze",
+      "map_seed": 3000055,
+      "height": 17,
+      "width": 21
+    },
+    {
+      "name": "teach-maze-seed-3000056",
+      "kind": "maze",
+      "map_seed": 3000056,
+      "height": 19,
+      "width": 17
+    },
+    {
+      "name": "teach-maze-seed-3000057",
+      "kind": "maze",
+      "map_seed": 3000057,
+      "height": 21,
+      "width": 17
+    },
+    {
+      "name": "teach-maze-seed-3000058",
+      "kind": "maze",
+      "map_seed": 3000058,
+      "height": 21,
+      "width": 19
+    },
+    {
+      "name": "teach-maze-seed-3000059",
+      "kind": "maze",
+      "map_seed": 3000059,
+      "height": 21,
+      "width": 19
+    },
+    {
+      "name": "teach-maze-seed-3000060",
+      "kind": "maze",
+      "map_seed": 3000060,
+      "height": 19,
+      "width": 17
+    },
+    {
+      "name": "teach-maze-seed-3000061",
+      "kind": "maze",
+      "map_seed": 3000061,
+      "height": 21,
+      "width": 21
+    },
+    {
+      "name": "teach-maze-seed-3000062",
+      "kind": "maze",
+      "map_seed": 3000062,
+      "height": 21,
+      "width": 21
+    },
+    {
+      "name": "teach-maze-seed-3000063",
+      "kind": "maze",
+      "map_seed": 3000063,
+      "height": 19,
+      "width": 21
+    },
+    {
+      "name": "teach-maze-seed-3000064",
+      "kind": "maze",
+      "map_seed": 3000064,
+      "height": 19,
+      "width": 17
+    },
+    {
+      "name": "teach-maze-seed-3000065",
+      "kind": "maze",
+      "map_seed": 3000065,
+      "height": 19,
+      "width": 19
+    },
+    {
+      "name": "teach-maze-seed-3000066",
+      "kind": "maze",
+      "map_seed": 3000066,
+      "height": 19,
+      "width": 19
+    },
+    {
+      "name": "teach-maze-seed-3000067",
+      "kind": "maze",
+      "map_seed": 3000067,
+      "height": 21,
+      "width": 21
+    },
+    {
+      "name": "teach-maze-seed-3000068",
+      "kind": "maze",
+      "map_seed": 3000068,
+      "height": 17,
+      "width": 21
+    },
+    {
+      "name": "teach-maze-seed-3000069",
+      "kind": "maze",
+      "map_seed": 3000069,
+      "height": 19,
+      "width": 17
+    },
+    {
+      "name": "teach-maze-seed-3000070",
+      "kind": "maze",
+      "map_seed": 3000070,
+      "height": 19,
+      "width": 19
+    },
+    {
+      "name": "teach-maze-seed-3000071",
+      "kind": "maze",
+      "map_seed": 3000071,
+      "height": 17,
+      "width": 19
+    },
+    {
+      "name": "teach-maze-seed-3000072",
+      "kind": "maze",
+      "map_seed": 3000072,
+      "height": 21,
+      "width": 21
+    },
+    {
+      "name": "teach-maze-seed-3000073",
+      "kind": "maze",
+      "map_seed": 3000073,
+      "height": 19,
+      "width": 19
+    },
+    {
+      "name": "teach-maze-seed-3000074",
+      "kind": "maze",
+      "map_seed": 3000074,
+      "height": 21,
+      "width": 17
+    },
+    {
+      "name": "teach-maze-seed-3000075",
+      "kind": "maze",
+      "map_seed": 3000075,
+      "height": 21,
+      "width": 19
+    },
+    {
+      "name": "teach-maze-seed-3000076",
+      "kind": "maze",
+      "map_seed": 3000076,
+      "height": 21,
+      "width": 21
+    },
+    {
+      "name": "teach-maze-seed-3000077",
+      "kind": "maze",
+      "map_seed": 3000077,
+      "height": 19,
+      "width": 19
+    },
+    {
+      "name": "teach-maze-seed-3000078",
+      "kind": "maze",
+      "map_seed": 3000078,
+      "height": 21,
+      "width": 19
+    },
+    {
+      "name": "teach-maze-seed-3000079",
+      "kind": "maze",
+      "map_seed": 3000079,
+      "height": 21,
+      "width": 21
+    },
+    {
+      "name": "teach-maze-seed-3000080",
+      "kind": "maze",
+      "map_seed": 3000080,
+      "height": 17,
+      "width": 19
+    },
+    {
+      "name": "teach-maze-seed-3000081",
+      "kind": "maze",
+      "map_seed": 3000081,
+      "height": 21,
+      "width": 21
+    },
+    {
+      "name": "teach-maze-seed-3000082",
+      "kind": "maze",
+      "map_seed": 3000082,
+      "height": 19,
+      "width": 19
+    },
+    {
+      "name": "teach-maze-seed-3000083",
+      "kind": "maze",
+      "map_seed": 3000083,
+      "height": 17,
+      "width": 19
+    },
+    {
+      "name": "teach-maze-seed-3000084",
+      "kind": "maze",
+      "map_seed": 3000084,
+      "height": 17,
+      "width": 21
+    },
+    {
+      "name": "teach-maze-seed-3000085",
+      "kind": "maze",
+      "map_seed": 3000085,
+      "height": 19,
+      "width": 21
+    },
+    {
+      "name": "teach-maze-seed-3000086",
+      "kind": "maze",
+      "map_seed": 3000086,
+      "height": 21,
+      "width": 21
+    },
+    {
+      "name": "teach-maze-seed-3000087",
+      "kind": "maze",
+      "map_seed": 3000087,
+      "height": 21,
+      "width": 21
+    },
+    {
+      "name": "teach-maze-seed-3000088",
+      "kind": "maze",
+      "map_seed": 3000088,
+      "height": 19,
+      "width": 21
+    },
+    {
+      "name": "teach-maze-seed-3000089",
+      "kind": "maze",
+      "map_seed": 3000089,
+      "height": 17,
+      "width": 19
+    },
+    {
+      "name": "teach-maze-seed-3000090",
+      "kind": "maze",
+      "map_seed": 3000090,
+      "height": 19,
+      "width": 19
+    },
+    {
+      "name": "teach-maze-seed-3000091",
+      "kind": "maze",
+      "map_seed": 3000091,
+      "height": 21,
+      "width": 21
+    },
+    {
+      "name": "teach-maze-seed-3000092",
+      "kind": "maze",
+      "map_seed": 3000092,
+      "height": 17,
+      "width": 17
+    },
+    {
+      "name": "teach-maze-seed-3000093",
+      "kind": "maze",
+      "map_seed": 3000093,
+      "height": 21,
+      "width": 21
+    },
+    {
+      "name": "teach-maze-seed-3000094",
+      "kind": "maze",
+      "map_seed": 3000094,
+      "height": 21,
+      "width": 21
+    },
+    {
+      "name": "teach-maze-seed-3000096",
+      "kind": "maze",
+      "map_seed": 3000096,
+      "height": 19,
+      "width": 19
+    },
+    {
+      "name": "teach-maze-seed-3000097",
+      "kind": "maze",
+      "map_seed": 3000097,
+      "height": 21,
+      "width": 19
+    },
+    {
+      "name": "teach-maze-seed-3000099",
+      "kind": "maze",
+      "map_seed": 3000099,
+      "height": 17,
+      "width": 21
+    },
+    {
+      "name": "teach-maze-seed-3000100",
+      "kind": "maze",
+      "map_seed": 3000100,
+      "height": 17,
+      "width": 19
+    },
+    {
+      "name": "teach-maze-seed-3000101",
+      "kind": "maze",
+      "map_seed": 3000101,
+      "height": 21,
+      "width": 17
+    },
+    {
+      "name": "teach-maze-seed-3000102",
+      "kind": "maze",
+      "map_seed": 3000102,
+      "height": 17,
+      "width": 19
+    },
+    {
+      "name": "teach-maze-seed-3000103",
+      "kind": "maze",
+      "map_seed": 3000103,
+      "height": 21,
+      "width": 19
+    },
+    {
+      "name": "teach-maze-seed-3000104",
+      "kind": "maze",
+      "map_seed": 3000104,
+      "height": 19,
+      "width": 19
+    },
+    {
+      "name": "teach-maze-seed-3000105",
+      "kind": "maze",
+      "map_seed": 3000105,
+      "height": 17,
+      "width": 19
+    },
+    {
+      "name": "teach-maze-seed-3000106",
+      "kind": "maze",
+      "map_seed": 3000106,
+      "height": 19,
+      "width": 19
+    },
+    {
+      "name": "teach-maze-seed-3000107",
+      "kind": "maze",
+      "map_seed": 3000107,
+      "height": 19,
+      "width": 19
+    },
+    {
+      "name": "teach-maze-seed-3000108",
+      "kind": "maze",
+      "map_seed": 3000108,
+      "height": 19,
+      "width": 19
+    },
+    {
+      "name": "teach-maze-seed-3000109",
+      "kind": "maze",
+      "map_seed": 3000109,
+      "height": 21,
+      "width": 21
+    },
+    {
+      "name": "teach-maze-seed-3000110",
+      "kind": "maze",
+      "map_seed": 3000110,
+      "height": 21,
+      "width": 21
+    },
+    {
+      "name": "teach-maze-seed-3000111",
+      "kind": "maze",
+      "map_seed": 3000111,
+      "height": 19,
+      "width": 21
+    },
+    {
+      "name": "teach-maze-seed-3000112",
+      "kind": "maze",
+      "map_seed": 3000112,
+      "height": 19,
+      "width": 19
+    },
+    {
+      "name": "teach-maze-seed-3000113",
+      "kind": "maze",
+      "map_seed": 3000113,
+      "height": 19,
+      "width": 21
+    },
+    {
+      "name": "teach-maze-seed-3000114",
+      "kind": "maze",
+      "map_seed": 3000114,
+      "height": 19,
+      "width": 19
+    },
+    {
+      "name": "teach-maze-seed-3000115",
+      "kind": "maze",
+      "map_seed": 3000115,
+      "height": 19,
+      "width": 21
+    },
+    {
+      "name": "teach-maze-seed-3000116",
+      "kind": "maze",
+      "map_seed": 3000116,
+      "height": 19,
+      "width": 21
+    },
+    {
+      "name": "teach-maze-seed-3000117",
+      "kind": "maze",
+      "map_seed": 3000117,
+      "height": 19,
+      "width": 21
+    },
+    {
+      "name": "teach-maze-seed-3000118",
+      "kind": "maze",
+      "map_seed": 3000118,
+      "height": 19,
+      "width": 21
+    },
+    {
+      "name": "teach-maze-seed-3000119",
+      "kind": "maze",
+      "map_seed": 3000119,
+      "height": 21,
+      "width": 19
+    },
+    {
+      "name": "teach-maze-seed-3000120",
+      "kind": "maze",
+      "map_seed": 3000120,
+      "height": 19,
+      "width": 19
+    },
+    {
+      "name": "teach-maze-seed-3000121",
+      "kind": "maze",
+      "map_seed": 3000121,
+      "height": 21,
+      "width": 21
+    },
+    {
+      "name": "teach-maze-seed-3000122",
+      "kind": "maze",
+      "map_seed": 3000122,
+      "height": 21,
+      "width": 17
+    },
+    {
+      "name": "teach-maze-seed-3000123",
+      "kind": "maze",
+      "map_seed": 3000123,
+      "height": 19,
+      "width": 21
+    },
+    {
+      "name": "teach-maze-seed-3000124",
+      "kind": "maze",
+      "map_seed": 3000124,
+      "height": 19,
+      "width": 19
+    },
+    {
+      "name": "teach-maze-seed-3000125",
+      "kind": "maze",
+      "map_seed": 3000125,
+      "height": 19,
+      "width": 19
+    },
+    {
+      "name": "teach-maze-seed-3000126",
+      "kind": "maze",
+      "map_seed": 3000126,
+      "height": 21,
+      "width": 21
+    },
+    {
+      "name": "teach-maze-seed-3000127",
+      "kind": "maze",
+      "map_seed": 3000127,
+      "height": 19,
+      "width": 17
+    },
+    {
+      "name": "teach-maze-seed-3000128",
+      "kind": "maze",
+      "map_seed": 3000128,
+      "height": 21,
+      "width": 17
+    },
+    {
+      "name": "teach-maze-seed-3000129",
+      "kind": "maze",
+      "map_seed": 3000129,
+      "height": 19,
+      "width": 19
+    },
+    {
+      "name": "teach-maze-seed-3000130",
+      "kind": "maze",
+      "map_seed": 3000130,
+      "height": 21,
+      "width": 21
+    },
+    {
+      "name": "teach-maze-seed-3000131",
+      "kind": "maze",
+      "map_seed": 3000131,
+      "height": 19,
+      "width": 21
+    },
+    {
+      "name": "teach-maze-seed-3000132",
+      "kind": "maze",
+      "map_seed": 3000132,
+      "height": 19,
+      "width": 21
+    },
+    {
+      "name": "teach-maze-seed-3000133",
+      "kind": "maze",
+      "map_seed": 3000133,
+      "height": 17,
+      "width": 19
+    },
+    {
+      "name": "teach-maze-seed-3000135",
+      "kind": "maze",
+      "map_seed": 3000135,
+      "height": 19,
+      "width": 17
+    },
+    {
+      "name": "teach-maze-seed-3000136",
+      "kind": "maze",
+      "map_seed": 3000136,
+      "height": 17,
+      "width": 19
+    },
+    {
+      "name": "teach-maze-seed-3000137",
+      "kind": "maze",
+      "map_seed": 3000137,
+      "height": 21,
+      "width": 19
+    },
+    {
+      "name": "teach-maze-seed-3000138",
+      "kind": "maze",
+      "map_seed": 3000138,
+      "height": 21,
+      "width": 19
+    },
+    {
+      "name": "teach-maze-seed-3000139",
+      "kind": "maze",
+      "map_seed": 3000139,
+      "height": 19,
+      "width": 21
+    },
+    {
+      "name": "teach-maze-seed-3000140",
+      "kind": "maze",
+      "map_seed": 3000140,
+      "height": 17,
+      "width": 21
+    },
+    {
+      "name": "teach-maze-seed-3000141",
+      "kind": "maze",
+      "map_seed": 3000141,
+      "height": 21,
+      "width": 19
+    },
+    {
+      "name": "teach-maze-seed-3000142",
+      "kind": "maze",
+      "map_seed": 3000142,
+      "height": 19,
+      "width": 21
+    },
+    {
+      "name": "teach-maze-seed-3000143",
+      "kind": "maze",
+      "map_seed": 3000143,
+      "height": 21,
+      "width": 21
+    },
+    {
+      "name": "teach-maze-seed-3000144",
+      "kind": "maze",
+      "map_seed": 3000144,
+      "height": 17,
+      "width": 17
+    },
+    {
+      "name": "teach-maze-seed-3000145",
+      "kind": "maze",
+      "map_seed": 3000145,
+      "height": 21,
+      "width": 21
+    },
+    {
+      "name": "teach-maze-seed-3000146",
+      "kind": "maze",
+      "map_seed": 3000146,
+      "height": 19,
+      "width": 21
+    },
+    {
+      "name": "teach-maze-seed-3000147",
+      "kind": "maze",
+      "map_seed": 3000147,
+      "height": 21,
+      "width": 21
+    },
+    {
+      "name": "teach-maze-seed-3000148",
+      "kind": "maze",
+      "map_seed": 3000148,
+      "height": 21,
+      "width": 19
+    },
+    {
+      "name": "teach-maze-seed-3000149",
+      "kind": "maze",
+      "map_seed": 3000149,
+      "height": 21,
+      "width": 21
+    },
+    {
+      "name": "teach-maze-seed-3000150",
+      "kind": "maze",
+      "map_seed": 3000150,
+      "height": 19,
+      "width": 21
+    },
+    {
+      "name": "teach-maze-seed-3000151",
+      "kind": "maze",
+      "map_seed": 3000151,
+      "height": 17,
+      "width": 21
+    },
+    {
+      "name": "teach-maze-seed-3000152",
+      "kind": "maze",
+      "map_seed": 3000152,
+      "height": 19,
+      "width": 21
+    },
+    {
+      "name": "teach-maze-seed-3000153",
+      "kind": "maze",
+      "map_seed": 3000153,
+      "height": 21,
+      "width": 21
+    },
+    {
+      "name": "teach-maze-seed-3000154",
+      "kind": "maze",
+      "map_seed": 3000154,
+      "height": 17,
+      "width": 19
+    },
+    {
+      "name": "teach-maze-seed-3000155",
+      "kind": "maze",
+      "map_seed": 3000155,
+      "height": 19,
+      "width": 17
+    },
+    {
+      "name": "teach-maze-seed-3000156",
+      "kind": "maze",
+      "map_seed": 3000156,
+      "height": 19,
+      "width": 21
+    },
+    {
+      "name": "teach-maze-seed-3000157",
+      "kind": "maze",
+      "map_seed": 3000157,
+      "height": 21,
+      "width": 21
+    },
+    {
+      "name": "teach-maze-seed-3000158",
+      "kind": "maze",
+      "map_seed": 3000158,
+      "height": 21,
+      "width": 19
+    },
+    {
+      "name": "teach-maze-seed-3000159",
+      "kind": "maze",
+      "map_seed": 3000159,
+      "height": 19,
+      "width": 21
+    },
+    {
+      "name": "teach-maze-seed-3000160",
+      "kind": "maze",
+      "map_seed": 3000160,
+      "height": 19,
+      "width": 19
+    },
+    {
+      "name": "teach-maze-seed-3000161",
+      "kind": "maze",
+      "map_seed": 3000161,
+      "height": 21,
+      "width": 17
+    },
+    {
+      "name": "teach-maze-seed-3000162",
+      "kind": "maze",
+      "map_seed": 3000162,
+      "height": 19,
+      "width": 21
+    },
+    {
+      "name": "teach-maze-seed-3000163",
+      "kind": "maze",
+      "map_seed": 3000163,
+      "height": 19,
+      "width": 21
+    },
+    {
+      "name": "teach-maze-seed-3000164",
+      "kind": "maze",
+      "map_seed": 3000164,
+      "height": 19,
+      "width": 21
+    },
+    {
+      "name": "teach-maze-seed-3000165",
+      "kind": "maze",
+      "map_seed": 3000165,
+      "height": 17,
+      "width": 17
+    },
+    {
+      "name": "teach-maze-seed-3000166",
+      "kind": "maze",
+      "map_seed": 3000166,
+      "height": 21,
+      "width": 17
+    },
+    {
+      "name": "teach-maze-seed-3000167",
+      "kind": "maze",
+      "map_seed": 3000167,
+      "height": 17,
+      "width": 19
+    },
+    {
+      "name": "teach-maze-seed-3000168",
+      "kind": "maze",
+      "map_seed": 3000168,
+      "height": 21,
+      "width": 21
+    },
+    {
+      "name": "teach-maze-seed-3000169",
+      "kind": "maze",
+      "map_seed": 3000169,
+      "height": 21,
+      "width": 19
+    },
+    {
+      "name": "teach-maze-seed-3000170",
+      "kind": "maze",
+      "map_seed": 3000170,
+      "height": 21,
+      "width": 17
+    },
+    {
+      "name": "teach-maze-seed-3000171",
+      "kind": "maze",
+      "map_seed": 3000171,
+      "height": 19,
+      "width": 21
+    },
+    {
+      "name": "teach-maze-seed-3000172",
+      "kind": "maze",
+      "map_seed": 3000172,
+      "height": 19,
+      "width": 21
+    },
+    {
+      "name": "teach-maze-seed-3000173",
+      "kind": "maze",
+      "map_seed": 3000173,
+      "height": 19,
+      "width": 21
+    },
+    {
+      "name": "teach-maze-seed-3000174",
+      "kind": "maze",
+      "map_seed": 3000174,
+      "height": 19,
+      "width": 19
+    },
+    {
+      "name": "teach-maze-seed-3000175",
+      "kind": "maze",
+      "map_seed": 3000175,
+      "height": 21,
+      "width": 19
+    },
+    {
+      "name": "teach-maze-seed-3000176",
+      "kind": "maze",
+      "map_seed": 3000176,
+      "height": 19,
+      "width": 19
+    },
+    {
+      "name": "teach-maze-seed-3000177",
+      "kind": "maze",
+      "map_seed": 3000177,
+      "height": 19,
+      "width": 21
+    },
+    {
+      "name": "teach-maze-seed-3000178",
+      "kind": "maze",
+      "map_seed": 3000178,
+      "height": 17,
+      "width": 19
+    },
+    {
+      "name": "teach-maze-seed-3000179",
+      "kind": "maze",
+      "map_seed": 3000179,
+      "height": 19,
+      "width": 21
+    },
+    {
+      "name": "teach-maze-seed-3000180",
+      "kind": "maze",
+      "map_seed": 3000180,
+      "height": 21,
+      "width": 21
+    },
+    {
+      "name": "teach-maze-seed-3000181",
+      "kind": "maze",
+      "map_seed": 3000181,
+      "height": 21,
+      "width": 19
+    },
+    {
+      "name": "teach-maze-seed-3000182",
+      "kind": "maze",
+      "map_seed": 3000182,
+      "height": 21,
+      "width": 21
+    },
+    {
+      "name": "teach-maze-seed-3000183",
+      "kind": "maze",
+      "map_seed": 3000183,
+      "height": 21,
+      "width": 19
+    },
+    {
+      "name": "teach-maze-seed-3000184",
+      "kind": "maze",
+      "map_seed": 3000184,
+      "height": 17,
+      "width": 21
+    },
+    {
+      "name": "teach-maze-seed-3000185",
+      "kind": "maze",
+      "map_seed": 3000185,
+      "height": 19,
+      "width": 21
+    },
+    {
+      "name": "teach-maze-seed-3000186",
+      "kind": "maze",
+      "map_seed": 3000186,
+      "height": 21,
+      "width": 21
+    },
+    {
+      "name": "teach-maze-seed-3000187",
+      "kind": "maze",
+      "map_seed": 3000187,
+      "height": 21,
+      "width": 19
+    },
+    {
+      "name": "teach-maze-seed-3000188",
+      "kind": "maze",
+      "map_seed": 3000188,
+      "height": 21,
+      "width": 17
+    },
+    {
+      "name": "teach-maze-seed-3000189",
+      "kind": "maze",
+      "map_seed": 3000189,
+      "height": 21,
+      "width": 19
+    },
+    {
+      "name": "teach-maze-seed-3000190",
+      "kind": "maze",
+      "map_seed": 3000190,
+      "height": 17,
+      "width": 17
+    },
+    {
+      "name": "teach-maze-seed-3000191",
+      "kind": "maze",
+      "map_seed": 3000191,
+      "height": 19,
+      "width": 19
+    },
+    {
+      "name": "teach-maze-seed-3000192",
+      "kind": "maze",
+      "map_seed": 3000192,
+      "height": 17,
+      "width": 19
+    },
+    {
+      "name": "teach-maze-seed-3000193",
+      "kind": "maze",
+      "map_seed": 3000193,
+      "height": 21,
+      "width": 21
+    },
+    {
+      "name": "teach-maze-seed-3000194",
+      "kind": "maze",
+      "map_seed": 3000194,
+      "height": 17,
+      "width": 21
+    },
+    {
+      "name": "teach-maze-seed-3000195",
+      "kind": "maze",
+      "map_seed": 3000195,
+      "height": 21,
+      "width": 19
+    },
+    {
+      "name": "teach-maze-seed-3000196",
+      "kind": "maze",
+      "map_seed": 3000196,
+      "height": 21,
+      "width": 17
+    },
+    {
+      "name": "teach-maze-seed-3000197",
+      "kind": "maze",
+      "map_seed": 3000197,
+      "height": 21,
+      "width": 21
+    },
+    {
+      "name": "teach-maze-seed-3000198",
+      "kind": "maze",
+      "map_seed": 3000198,
+      "height": 21,
+      "width": 19
+    },
+    {
+      "name": "teach-maze-seed-3000199",
+      "kind": "maze",
+      "map_seed": 3000199,
+      "height": 17,
+      "width": 19
+    },
+    {
+      "name": "teach-maze-seed-3000200",
+      "kind": "maze",
+      "map_seed": 3000200,
+      "height": 19,
+      "width": 19
+    },
+    {
+      "name": "teach-maze-seed-3000201",
+      "kind": "maze",
+      "map_seed": 3000201,
+      "height": 19,
+      "width": 17
+    },
+    {
+      "name": "teach-maze-seed-3000202",
+      "kind": "maze",
+      "map_seed": 3000202,
+      "height": 21,
+      "width": 21
+    },
+    {
+      "name": "teach-random-seed-4000000",
+      "kind": "random",
+      "map_seed": 4000000,
+      "height": 18,
+      "width": 21
+    },
+    {
+      "name": "teach-random-seed-4000001",
+      "kind": "random",
+      "map_seed": 4000001,
+      "height": 17,
+      "width": 19
+    },
+    {
+      "name": "teach-random-seed-4000002",
+      "kind": "random",
+      "map_seed": 4000002,
+      "height": 21,
+      "width": 19
+    },
+    {
+      "name": "teach-random-seed-4000003",
+      "kind": "random",
+      "map_seed": 4000003,
+      "height": 20,
+      "width": 20
+    },
+    {
+      "name": "teach-random-seed-4000004",
+      "kind": "random",
+      "map_seed": 4000004,
+      "height": 20,
+      "width": 21
+    },
+    {
+      "name": "teach-random-seed-4000005",
+      "kind": "random",
+      "map_seed": 4000005,
+      "height": 20,
+      "width": 20
+    },
+    {
+      "name": "teach-random-seed-4000006",
+      "kind": "random",
+      "map_seed": 4000006,
+      "height": 19,
+      "width": 19
+    },
+    {
+      "name": "teach-random-seed-4000007",
+      "kind": "random",
+      "map_seed": 4000007,
+      "height": 17,
+      "width": 19
+    },
+    {
+      "name": "teach-random-seed-4000008",
+      "kind": "random",
+      "map_seed": 4000008,
+      "height": 20,
+      "width": 20
+    },
+    {
+      "name": "teach-random-seed-4000009",
+      "kind": "random",
+      "map_seed": 4000009,
+      "height": 21,
+      "width": 17
+    },
+    {
+      "name": "teach-random-seed-4000010",
+      "kind": "random",
+      "map_seed": 4000010,
+      "height": 21,
+      "width": 19
+    },
+    {
+      "name": "teach-random-seed-4000011",
+      "kind": "random",
+      "map_seed": 4000011,
+      "height": 20,
+      "width": 18
+    },
+    {
+      "name": "teach-random-seed-4000012",
+      "kind": "random",
+      "map_seed": 4000012,
+      "height": 21,
+      "width": 17
+    },
+    {
+      "name": "teach-random-seed-4000013",
+      "kind": "random",
+      "map_seed": 4000013,
+      "height": 17,
+      "width": 19
+    },
+    {
+      "name": "teach-random-seed-4000014",
+      "kind": "random",
+      "map_seed": 4000014,
+      "height": 17,
+      "width": 20
+    },
+    {
+      "name": "teach-random-seed-4000015",
+      "kind": "random",
+      "map_seed": 4000015,
+      "height": 18,
+      "width": 18
+    },
+    {
+      "name": "teach-random-seed-4000016",
+      "kind": "random",
+      "map_seed": 4000016,
+      "height": 17,
+      "width": 20
+    },
+    {
+      "name": "teach-random-seed-4000017",
+      "kind": "random",
+      "map_seed": 4000017,
+      "height": 21,
+      "width": 21
+    },
+    {
+      "name": "teach-random-seed-4000018",
+      "kind": "random",
+      "map_seed": 4000018,
+      "height": 19,
+      "width": 21
+    },
+    {
+      "name": "teach-random-seed-4000019",
+      "kind": "random",
+      "map_seed": 4000019,
+      "height": 20,
+      "width": 17
+    },
+    {
+      "name": "teach-random-seed-4000020",
+      "kind": "random",
+      "map_seed": 4000020,
+      "height": 17,
+      "width": 18
+    },
+    {
+      "name": "teach-random-seed-4000021",
+      "kind": "random",
+      "map_seed": 4000021,
+      "height": 18,
+      "width": 19
+    },
+    {
+      "name": "teach-random-seed-4000022",
+      "kind": "random",
+      "map_seed": 4000022,
+      "height": 21,
+      "width": 20
+    },
+    {
+      "name": "teach-random-seed-4000023",
+      "kind": "random",
+      "map_seed": 4000023,
+      "height": 17,
+      "width": 18
+    },
+    {
+      "name": "teach-random-seed-4000024",
+      "kind": "random",
+      "map_seed": 4000024,
+      "height": 19,
+      "width": 21
+    },
+    {
+      "name": "teach-random-seed-4000025",
+      "kind": "random",
+      "map_seed": 4000025,
+      "height": 17,
+      "width": 20
+    },
+    {
+      "name": "teach-random-seed-4000026",
+      "kind": "random",
+      "map_seed": 4000026,
+      "height": 21,
+      "width": 18
+    },
+    {
+      "name": "teach-random-seed-4000027",
+      "kind": "random",
+      "map_seed": 4000027,
+      "height": 21,
+      "width": 21
+    },
+    {
+      "name": "teach-random-seed-4000028",
+      "kind": "random",
+      "map_seed": 4000028,
+      "height": 17,
+      "width": 21
+    },
+    {
+      "name": "teach-random-seed-4000029",
+      "kind": "random",
+      "map_seed": 4000029,
+      "height": 19,
+      "width": 18
+    },
+    {
+      "name": "teach-random-seed-4000030",
+      "kind": "random",
+      "map_seed": 4000030,
+      "height": 20,
+      "width": 19
+    },
+    {
+      "name": "teach-random-seed-4000031",
+      "kind": "random",
+      "map_seed": 4000031,
+      "height": 19,
+      "width": 17
+    },
+    {
+      "name": "teach-random-seed-4000032",
+      "kind": "random",
+      "map_seed": 4000032,
+      "height": 20,
+      "width": 17
+    },
+    {
+      "name": "teach-random-seed-4000033",
+      "kind": "random",
+      "map_seed": 4000033,
+      "height": 17,
+      "width": 18
+    },
+    {
+      "name": "teach-random-seed-4000034",
+      "kind": "random",
+      "map_seed": 4000034,
+      "height": 17,
+      "width": 19
+    },
+    {
+      "name": "teach-random-seed-4000035",
+      "kind": "random",
+      "map_seed": 4000035,
+      "height": 21,
+      "width": 21
+    },
+    {
+      "name": "teach-random-seed-4000036",
+      "kind": "random",
+      "map_seed": 4000036,
+      "height": 19,
+      "width": 20
+    },
+    {
+      "name": "teach-random-seed-4000037",
+      "kind": "random",
+      "map_seed": 4000037,
+      "height": 21,
+      "width": 20
+    },
+    {
+      "name": "teach-random-seed-4000038",
+      "kind": "random",
+      "map_seed": 4000038,
+      "height": 20,
+      "width": 17
+    },
+    {
+      "name": "teach-random-seed-4000039",
+      "kind": "random",
+      "map_seed": 4000039,
+      "height": 20,
+      "width": 18
+    },
+    {
+      "name": "teach-random-seed-4000040",
+      "kind": "random",
+      "map_seed": 4000040,
+      "height": 20,
+      "width": 18
+    },
+    {
+      "name": "teach-random-seed-4000041",
+      "kind": "random",
+      "map_seed": 4000041,
+      "height": 18,
+      "width": 20
+    },
+    {
+      "name": "teach-random-seed-4000042",
+      "kind": "random",
+      "map_seed": 4000042,
+      "height": 21,
+      "width": 21
+    },
+    {
+      "name": "teach-random-seed-4000043",
+      "kind": "random",
+      "map_seed": 4000043,
+      "height": 17,
+      "width": 20
+    },
+    {
+      "name": "teach-random-seed-4000044",
+      "kind": "random",
+      "map_seed": 4000044,
+      "height": 18,
+      "width": 21
+    },
+    {
+      "name": "teach-random-seed-4000045",
+      "kind": "random",
+      "map_seed": 4000045,
+      "height": 20,
+      "width": 21
+    },
+    {
+      "name": "teach-random-seed-4000046",
+      "kind": "random",
+      "map_seed": 4000046,
+      "height": 19,
+      "width": 21
+    },
+    {
+      "name": "teach-random-seed-4000047",
+      "kind": "random",
+      "map_seed": 4000047,
+      "height": 17,
+      "width": 17
+    },
+    {
+      "name": "teach-random-seed-4000048",
+      "kind": "random",
+      "map_seed": 4000048,
+      "height": 18,
+      "width": 17
+    },
+    {
+      "name": "teach-random-seed-4000049",
+      "kind": "random",
+      "map_seed": 4000049,
+      "height": 20,
+      "width": 17
+    },
+    {
+      "name": "teach-random-seed-4000050",
+      "kind": "random",
+      "map_seed": 4000050,
+      "height": 19,
+      "width": 18
+    },
+    {
+      "name": "teach-random-seed-4000051",
+      "kind": "random",
+      "map_seed": 4000051,
+      "height": 19,
+      "width": 18
+    },
+    {
+      "name": "teach-random-seed-4000052",
+      "kind": "random",
+      "map_seed": 4000052,
+      "height": 20,
+      "width": 21
+    },
+    {
+      "name": "teach-random-seed-4000053",
+      "kind": "random",
+      "map_seed": 4000053,
+      "height": 17,
+      "width": 19
+    },
+    {
+      "name": "teach-random-seed-4000054",
+      "kind": "random",
+      "map_seed": 4000054,
+      "height": 17,
+      "width": 21
+    },
+    {
+      "name": "teach-random-seed-4000055",
+      "kind": "random",
+      "map_seed": 4000055,
+      "height": 19,
+      "width": 20
+    },
+    {
+      "name": "teach-random-seed-4000056",
+      "kind": "random",
+      "map_seed": 4000056,
+      "height": 21,
+      "width": 17
+    },
+    {
+      "name": "teach-random-seed-4000057",
+      "kind": "random",
+      "map_seed": 4000057,
+      "height": 18,
+      "width": 20
+    },
+    {
+      "name": "teach-random-seed-4000058",
+      "kind": "random",
+      "map_seed": 4000058,
+      "height": 19,
+      "width": 17
+    },
+    {
+      "name": "teach-random-seed-4000059",
+      "kind": "random",
+      "map_seed": 4000059,
+      "height": 17,
+      "width": 18
+    },
+    {
+      "name": "teach-random-seed-4000060",
+      "kind": "random",
+      "map_seed": 4000060,
+      "height": 20,
+      "width": 18
+    },
+    {
+      "name": "teach-random-seed-4000061",
+      "kind": "random",
+      "map_seed": 4000061,
+      "height": 20,
+      "width": 21
+    },
+    {
+      "name": "teach-random-seed-4000062",
+      "kind": "random",
+      "map_seed": 4000062,
+      "height": 21,
+      "width": 21
+    },
+    {
+      "name": "teach-random-seed-4000063",
+      "kind": "random",
+      "map_seed": 4000063,
+      "height": 20,
+      "width": 20
+    },
+    {
+      "name": "teach-random-seed-4000064",
+      "kind": "random",
+      "map_seed": 4000064,
+      "height": 21,
+      "width": 19
+    },
+    {
+      "name": "teach-random-seed-4000065",
+      "kind": "random",
+      "map_seed": 4000065,
+      "height": 21,
+      "width": 17
+    },
+    {
+      "name": "teach-random-seed-4000066",
+      "kind": "random",
+      "map_seed": 4000066,
+      "height": 20,
+      "width": 20
+    },
+    {
+      "name": "teach-random-seed-4000067",
+      "kind": "random",
+      "map_seed": 4000067,
+      "height": 18,
+      "width": 20
+    },
+    {
+      "name": "teach-random-seed-4000068",
+      "kind": "random",
+      "map_seed": 4000068,
+      "height": 17,
+      "width": 17
+    },
+    {
+      "name": "teach-random-seed-4000069",
+      "kind": "random",
+      "map_seed": 4000069,
+      "height": 21,
+      "width": 18
+    },
+    {
+      "name": "teach-random-seed-4000070",
+      "kind": "random",
+      "map_seed": 4000070,
+      "height": 21,
+      "width": 20
+    },
+    {
+      "name": "teach-random-seed-4000071",
+      "kind": "random",
+      "map_seed": 4000071,
+      "height": 20,
+      "width": 20
+    },
+    {
+      "name": "teach-random-seed-4000072",
+      "kind": "random",
+      "map_seed": 4000072,
+      "height": 20,
+      "width": 20
+    },
+    {
+      "name": "teach-random-seed-4000073",
+      "kind": "random",
+      "map_seed": 4000073,
+      "height": 18,
+      "width": 17
+    },
+    {
+      "name": "teach-random-seed-4000074",
+      "kind": "random",
+      "map_seed": 4000074,
+      "height": 21,
+      "width": 20
+    },
+    {
+      "name": "teach-random-seed-4000075",
+      "kind": "random",
+      "map_seed": 4000075,
+      "height": 20,
+      "width": 19
+    },
+    {
+      "name": "teach-random-seed-4000076",
+      "kind": "random",
+      "map_seed": 4000076,
+      "height": 17,
+      "width": 21
+    },
+    {
+      "name": "teach-random-seed-4000077",
+      "kind": "random",
+      "map_seed": 4000077,
+      "height": 19,
+      "width": 19
+    },
+    {
+      "name": "teach-random-seed-4000078",
+      "kind": "random",
+      "map_seed": 4000078,
+      "height": 18,
+      "width": 19
+    },
+    {
+      "name": "teach-random-seed-4000079",
+      "kind": "random",
+      "map_seed": 4000079,
+      "height": 18,
+      "width": 21
+    },
+    {
+      "name": "teach-random-seed-4000080",
+      "kind": "random",
+      "map_seed": 4000080,
+      "height": 20,
+      "width": 21
+    },
+    {
+      "name": "teach-random-seed-4000081",
+      "kind": "random",
+      "map_seed": 4000081,
+      "height": 20,
+      "width": 18
+    },
+    {
+      "name": "teach-random-seed-4000082",
+      "kind": "random",
+      "map_seed": 4000082,
+      "height": 20,
+      "width": 19
+    },
+    {
+      "name": "teach-random-seed-4000083",
+      "kind": "random",
+      "map_seed": 4000083,
+      "height": 20,
+      "width": 18
+    },
+    {
+      "name": "teach-random-seed-4000084",
+      "kind": "random",
+      "map_seed": 4000084,
+      "height": 20,
+      "width": 19
+    },
+    {
+      "name": "teach-random-seed-4000085",
+      "kind": "random",
+      "map_seed": 4000085,
+      "height": 17,
+      "width": 20
+    },
+    {
+      "name": "teach-random-seed-4000086",
+      "kind": "random",
+      "map_seed": 4000086,
+      "height": 17,
+      "width": 17
+    },
+    {
+      "name": "teach-random-seed-4000087",
+      "kind": "random",
+      "map_seed": 4000087,
+      "height": 18,
+      "width": 18
+    },
+    {
+      "name": "teach-random-seed-4000088",
+      "kind": "random",
+      "map_seed": 4000088,
+      "height": 18,
+      "width": 19
+    },
+    {
+      "name": "teach-random-seed-4000089",
+      "kind": "random",
+      "map_seed": 4000089,
+      "height": 19,
+      "width": 18
+    },
+    {
+      "name": "teach-random-seed-4000090",
+      "kind": "random",
+      "map_seed": 4000090,
+      "height": 21,
+      "width": 17
+    },
+    {
+      "name": "teach-random-seed-4000091",
+      "kind": "random",
+      "map_seed": 4000091,
+      "height": 20,
+      "width": 17
+    },
+    {
+      "name": "teach-random-seed-4000092",
+      "kind": "random",
+      "map_seed": 4000092,
+      "height": 20,
+      "width": 20
+    },
+    {
+      "name": "teach-random-seed-4000093",
+      "kind": "random",
+      "map_seed": 4000093,
+      "height": 18,
+      "width": 17
+    },
+    {
+      "name": "teach-random-seed-4000094",
+      "kind": "random",
+      "map_seed": 4000094,
+      "height": 18,
+      "width": 17
+    },
+    {
+      "name": "teach-random-seed-4000095",
+      "kind": "random",
+      "map_seed": 4000095,
+      "height": 18,
+      "width": 20
+    },
+    {
+      "name": "teach-random-seed-4000096",
+      "kind": "random",
+      "map_seed": 4000096,
+      "height": 21,
+      "width": 20
+    },
+    {
+      "name": "teach-random-seed-4000097",
+      "kind": "random",
+      "map_seed": 4000097,
+      "height": 17,
+      "width": 18
+    },
+    {
+      "name": "teach-random-seed-4000098",
+      "kind": "random",
+      "map_seed": 4000098,
+      "height": 17,
+      "width": 20
+    },
+    {
+      "name": "teach-random-seed-4000099",
+      "kind": "random",
+      "map_seed": 4000099,
+      "height": 20,
+      "width": 18
+    },
+    {
+      "name": "teach-random-seed-4000100",
+      "kind": "random",
+      "map_seed": 4000100,
+      "height": 21,
+      "width": 21
+    },
+    {
+      "name": "teach-random-seed-4000101",
+      "kind": "random",
+      "map_seed": 4000101,
+      "height": 20,
+      "width": 17
+    },
+    {
+      "name": "teach-random-seed-4000102",
+      "kind": "random",
+      "map_seed": 4000102,
+      "height": 19,
+      "width": 20
+    },
+    {
+      "name": "teach-random-seed-4000103",
+      "kind": "random",
+      "map_seed": 4000103,
+      "height": 21,
+      "width": 18
+    },
+    {
+      "name": "teach-random-seed-4000104",
+      "kind": "random",
+      "map_seed": 4000104,
+      "height": 17,
+      "width": 20
+    },
+    {
+      "name": "teach-random-seed-4000105",
+      "kind": "random",
+      "map_seed": 4000105,
+      "height": 19,
+      "width": 20
+    },
+    {
+      "name": "teach-random-seed-4000106",
+      "kind": "random",
+      "map_seed": 4000106,
+      "height": 20,
+      "width": 18
+    },
+    {
+      "name": "teach-random-seed-4000107",
+      "kind": "random",
+      "map_seed": 4000107,
+      "height": 18,
+      "width": 20
+    },
+    {
+      "name": "teach-random-seed-4000108",
+      "kind": "random",
+      "map_seed": 4000108,
+      "height": 21,
+      "width": 18
+    },
+    {
+      "name": "teach-random-seed-4000109",
+      "kind": "random",
+      "map_seed": 4000109,
+      "height": 21,
+      "width": 19
+    },
+    {
+      "name": "teach-random-seed-4000110",
+      "kind": "random",
+      "map_seed": 4000110,
+      "height": 19,
+      "width": 20
+    },
+    {
+      "name": "teach-random-seed-4000111",
+      "kind": "random",
+      "map_seed": 4000111,
+      "height": 19,
+      "width": 17
+    },
+    {
+      "name": "teach-random-seed-4000112",
+      "kind": "random",
+      "map_seed": 4000112,
+      "height": 17,
+      "width": 19
+    },
+    {
+      "name": "teach-random-seed-4000113",
+      "kind": "random",
+      "map_seed": 4000113,
+      "height": 17,
+      "width": 21
+    },
+    {
+      "name": "teach-random-seed-4000114",
+      "kind": "random",
+      "map_seed": 4000114,
+      "height": 17,
+      "width": 18
+    },
+    {
+      "name": "teach-random-seed-4000115",
+      "kind": "random",
+      "map_seed": 4000115,
+      "height": 20,
+      "width": 18
+    },
+    {
+      "name": "teach-random-seed-4000116",
+      "kind": "random",
+      "map_seed": 4000116,
+      "height": 21,
+      "width": 21
+    },
+    {
+      "name": "teach-random-seed-4000117",
+      "kind": "random",
+      "map_seed": 4000117,
+      "height": 17,
+      "width": 21
+    },
+    {
+      "name": "teach-random-seed-4000118",
+      "kind": "random",
+      "map_seed": 4000118,
+      "height": 21,
+      "width": 17
+    },
+    {
+      "name": "teach-random-seed-4000119",
+      "kind": "random",
+      "map_seed": 4000119,
+      "height": 19,
+      "width": 18
+    },
+    {
+      "name": "teach-random-seed-4000120",
+      "kind": "random",
+      "map_seed": 4000120,
+      "height": 18,
+      "width": 17
+    },
+    {
+      "name": "teach-random-seed-4000121",
+      "kind": "random",
+      "map_seed": 4000121,
+      "height": 21,
+      "width": 19
+    },
+    {
+      "name": "teach-random-seed-4000122",
+      "kind": "random",
+      "map_seed": 4000122,
+      "height": 19,
+      "width": 20
+    },
+    {
+      "name": "teach-random-seed-4000123",
+      "kind": "random",
+      "map_seed": 4000123,
+      "height": 19,
+      "width": 18
+    },
+    {
+      "name": "teach-random-seed-4000124",
+      "kind": "random",
+      "map_seed": 4000124,
+      "height": 19,
+      "width": 19
+    },
+    {
+      "name": "teach-random-seed-4000125",
+      "kind": "random",
+      "map_seed": 4000125,
+      "height": 17,
+      "width": 20
+    },
+    {
+      "name": "teach-random-seed-4000126",
+      "kind": "random",
+      "map_seed": 4000126,
+      "height": 21,
+      "width": 20
+    },
+    {
+      "name": "teach-random-seed-4000127",
+      "kind": "random",
+      "map_seed": 4000127,
+      "height": 20,
+      "width": 17
+    },
+    {
+      "name": "teach-random-seed-4000128",
+      "kind": "random",
+      "map_seed": 4000128,
+      "height": 19,
+      "width": 18
+    },
+    {
+      "name": "teach-random-seed-4000129",
+      "kind": "random",
+      "map_seed": 4000129,
+      "height": 17,
+      "width": 21
+    },
+    {
+      "name": "teach-random-seed-4000130",
+      "kind": "random",
+      "map_seed": 4000130,
+      "height": 17,
+      "width": 17
+    },
+    {
+      "name": "teach-random-seed-4000131",
+      "kind": "random",
+      "map_seed": 4000131,
+      "height": 17,
+      "width": 20
+    },
+    {
+      "name": "teach-random-seed-4000132",
+      "kind": "random",
+      "map_seed": 4000132,
+      "height": 19,
+      "width": 17
+    },
+    {
+      "name": "teach-random-seed-4000133",
+      "kind": "random",
+      "map_seed": 4000133,
+      "height": 19,
+      "width": 17
+    },
+    {
+      "name": "teach-random-seed-4000134",
+      "kind": "random",
+      "map_seed": 4000134,
+      "height": 18,
+      "width": 21
+    },
+    {
+      "name": "teach-random-seed-4000135",
+      "kind": "random",
+      "map_seed": 4000135,
+      "height": 20,
+      "width": 20
+    },
+    {
+      "name": "teach-random-seed-4000136",
+      "kind": "random",
+      "map_seed": 4000136,
+      "height": 17,
+      "width": 19
+    },
+    {
+      "name": "teach-random-seed-4000137",
+      "kind": "random",
+      "map_seed": 4000137,
+      "height": 18,
+      "width": 18
+    },
+    {
+      "name": "teach-random-seed-4000138",
+      "kind": "random",
+      "map_seed": 4000138,
+      "height": 21,
+      "width": 17
+    },
+    {
+      "name": "teach-random-seed-4000139",
+      "kind": "random",
+      "map_seed": 4000139,
+      "height": 21,
+      "width": 18
+    },
+    {
+      "name": "teach-random-seed-4000140",
+      "kind": "random",
+      "map_seed": 4000140,
+      "height": 17,
+      "width": 19
+    },
+    {
+      "name": "teach-random-seed-4000141",
+      "kind": "random",
+      "map_seed": 4000141,
+      "height": 21,
+      "width": 20
+    },
+    {
+      "name": "teach-random-seed-4000142",
+      "kind": "random",
+      "map_seed": 4000142,
+      "height": 17,
+      "width": 20
+    },
+    {
+      "name": "teach-random-seed-4000143",
+      "kind": "random",
+      "map_seed": 4000143,
+      "height": 17,
+      "width": 18
+    },
+    {
+      "name": "teach-random-seed-4000144",
+      "kind": "random",
+      "map_seed": 4000144,
+      "height": 20,
+      "width": 19
+    },
+    {
+      "name": "teach-random-seed-4000145",
+      "kind": "random",
+      "map_seed": 4000145,
+      "height": 18,
+      "width": 20
+    },
+    {
+      "name": "teach-random-seed-4000146",
+      "kind": "random",
+      "map_seed": 4000146,
+      "height": 18,
+      "width": 18
+    },
+    {
+      "name": "teach-random-seed-4000147",
+      "kind": "random",
+      "map_seed": 4000147,
+      "height": 17,
+      "width": 21
+    },
+    {
+      "name": "teach-random-seed-4000148",
+      "kind": "random",
+      "map_seed": 4000148,
+      "height": 21,
+      "width": 20
+    },
+    {
+      "name": "teach-random-seed-4000149",
+      "kind": "random",
+      "map_seed": 4000149,
+      "height": 17,
+      "width": 19
+    },
+    {
+      "name": "teach-random-seed-4000150",
+      "kind": "random",
+      "map_seed": 4000150,
+      "height": 19,
+      "width": 17
+    },
+    {
+      "name": "teach-random-seed-4000151",
+      "kind": "random",
+      "map_seed": 4000151,
+      "height": 19,
+      "width": 17
+    },
+    {
+      "name": "teach-random-seed-4000152",
+      "kind": "random",
+      "map_seed": 4000152,
+      "height": 17,
+      "width": 18
+    },
+    {
+      "name": "teach-random-seed-4000153",
+      "kind": "random",
+      "map_seed": 4000153,
+      "height": 17,
+      "width": 17
+    },
+    {
+      "name": "teach-random-seed-4000154",
+      "kind": "random",
+      "map_seed": 4000154,
+      "height": 19,
+      "width": 17
+    },
+    {
+      "name": "teach-random-seed-4000155",
+      "kind": "random",
+      "map_seed": 4000155,
+      "height": 17,
+      "width": 20
+    },
+    {
+      "name": "teach-random-seed-4000156",
+      "kind": "random",
+      "map_seed": 4000156,
+      "height": 20,
+      "width": 18
+    },
+    {
+      "name": "teach-random-seed-4000157",
+      "kind": "random",
+      "map_seed": 4000157,
+      "height": 19,
+      "width": 18
+    },
+    {
+      "name": "teach-random-seed-4000158",
+      "kind": "random",
+      "map_seed": 4000158,
+      "height": 19,
+      "width": 20
+    },
+    {
+      "name": "teach-random-seed-4000159",
+      "kind": "random",
+      "map_seed": 4000159,
+      "height": 18,
+      "width": 19
+    },
+    {
+      "name": "teach-random-seed-4000160",
+      "kind": "random",
+      "map_seed": 4000160,
+      "height": 19,
+      "width": 20
+    },
+    {
+      "name": "teach-random-seed-4000161",
+      "kind": "random",
+      "map_seed": 4000161,
+      "height": 18,
+      "width": 19
+    },
+    {
+      "name": "teach-random-seed-4000162",
+      "kind": "random",
+      "map_seed": 4000162,
+      "height": 18,
+      "width": 18
+    },
+    {
+      "name": "teach-random-seed-4000163",
+      "kind": "random",
+      "map_seed": 4000163,
+      "height": 17,
+      "width": 18
+    },
+    {
+      "name": "teach-random-seed-4000164",
+      "kind": "random",
+      "map_seed": 4000164,
+      "height": 20,
+      "width": 18
+    },
+    {
+      "name": "teach-random-seed-4000165",
+      "kind": "random",
+      "map_seed": 4000165,
+      "height": 17,
+      "width": 19
+    },
+    {
+      "name": "teach-random-seed-4000166",
+      "kind": "random",
+      "map_seed": 4000166,
+      "height": 19,
+      "width": 20
+    },
+    {
+      "name": "teach-random-seed-4000167",
+      "kind": "random",
+      "map_seed": 4000167,
+      "height": 20,
+      "width": 21
+    },
+    {
+      "name": "teach-random-seed-4000168",
+      "kind": "random",
+      "map_seed": 4000168,
+      "height": 18,
+      "width": 19
+    },
+    {
+      "name": "teach-random-seed-4000169",
+      "kind": "random",
+      "map_seed": 4000169,
+      "height": 21,
+      "width": 19
+    },
+    {
+      "name": "teach-random-seed-4000170",
+      "kind": "random",
+      "map_seed": 4000170,
+      "height": 18,
+      "width": 19
+    },
+    {
+      "name": "teach-random-seed-4000171",
+      "kind": "random",
+      "map_seed": 4000171,
+      "height": 18,
+      "width": 19
+    },
+    {
+      "name": "teach-random-seed-4000172",
+      "kind": "random",
+      "map_seed": 4000172,
+      "height": 21,
+      "width": 18
+    },
+    {
+      "name": "teach-random-seed-4000173",
+      "kind": "random",
+      "map_seed": 4000173,
+      "height": 19,
+      "width": 19
+    },
+    {
+      "name": "teach-random-seed-4000174",
+      "kind": "random",
+      "map_seed": 4000174,
+      "height": 21,
+      "width": 20
+    },
+    {
+      "name": "teach-random-seed-4000175",
+      "kind": "random",
+      "map_seed": 4000175,
+      "height": 20,
+      "width": 21
+    },
+    {
+      "name": "teach-random-seed-4000176",
+      "kind": "random",
+      "map_seed": 4000176,
+      "height": 18,
+      "width": 21
+    },
+    {
+      "name": "teach-random-seed-4000177",
+      "kind": "random",
+      "map_seed": 4000177,
+      "height": 19,
+      "width": 17
+    },
+    {
+      "name": "teach-random-seed-4000178",
+      "kind": "random",
+      "map_seed": 4000178,
+      "height": 17,
+      "width": 17
+    },
+    {
+      "name": "teach-random-seed-4000179",
+      "kind": "random",
+      "map_seed": 4000179,
+      "height": 21,
+      "width": 17
+    },
+    {
+      "name": "teach-random-seed-4000180",
+      "kind": "random",
+      "map_seed": 4000180,
+      "height": 21,
+      "width": 21
+    },
+    {
+      "name": "teach-random-seed-4000181",
+      "kind": "random",
+      "map_seed": 4000181,
+      "height": 19,
+      "width": 17
+    },
+    {
+      "name": "teach-random-seed-4000182",
+      "kind": "random",
+      "map_seed": 4000182,
+      "height": 17,
+      "width": 17
+    },
+    {
+      "name": "teach-random-seed-4000183",
+      "kind": "random",
+      "map_seed": 4000183,
+      "height": 19,
+      "width": 21
+    },
+    {
+      "name": "teach-random-seed-4000184",
+      "kind": "random",
+      "map_seed": 4000184,
+      "height": 20,
+      "width": 21
+    },
+    {
+      "name": "teach-random-seed-4000185",
+      "kind": "random",
+      "map_seed": 4000185,
+      "height": 17,
+      "width": 17
+    },
+    {
+      "name": "teach-random-seed-4000186",
+      "kind": "random",
+      "map_seed": 4000186,
+      "height": 21,
+      "width": 19
+    },
+    {
+      "name": "teach-random-seed-4000187",
+      "kind": "random",
+      "map_seed": 4000187,
+      "height": 17,
+      "width": 20
+    },
+    {
+      "name": "teach-random-seed-4000188",
+      "kind": "random",
+      "map_seed": 4000188,
+      "height": 21,
+      "width": 17
+    },
+    {
+      "name": "teach-random-seed-4000189",
+      "kind": "random",
+      "map_seed": 4000189,
+      "height": 20,
+      "width": 20
+    },
+    {
+      "name": "teach-random-seed-4000190",
+      "kind": "random",
+      "map_seed": 4000190,
+      "height": 19,
+      "width": 17
+    },
+    {
+      "name": "teach-random-seed-4000191",
+      "kind": "random",
+      "map_seed": 4000191,
+      "height": 17,
+      "width": 17
+    },
+    {
+      "name": "teach-random-seed-4000192",
+      "kind": "random",
+      "map_seed": 4000192,
+      "height": 21,
+      "width": 18
+    },
+    {
+      "name": "teach-random-seed-4000193",
+      "kind": "random",
+      "map_seed": 4000193,
+      "height": 21,
+      "width": 17
+    },
+    {
+      "name": "teach-random-seed-4000194",
+      "kind": "random",
+      "map_seed": 4000194,
+      "height": 20,
+      "width": 19
+    },
+    {
+      "name": "teach-random-seed-4000195",
+      "kind": "random",
+      "map_seed": 4000195,
+      "height": 20,
+      "width": 17
+    },
+    {
+      "name": "teach-random-seed-4000196",
+      "kind": "random",
+      "map_seed": 4000196,
+      "height": 20,
+      "width": 21
+    },
+    {
+      "name": "teach-random-seed-4000197",
+      "kind": "random",
+      "map_seed": 4000197,
+      "height": 17,
+      "width": 21
+    },
+    {
+      "name": "teach-random-seed-4000198",
+      "kind": "random",
+      "map_seed": 4000198,
+      "height": 19,
+      "width": 20
+    },
+    {
+      "name": "teach-random-seed-4000199",
+      "kind": "random",
+      "map_seed": 4000199,
+      "height": 21,
+      "width": 20
+    }
+  ],
+  "instance_files": [
+    "instances_16.yaml",
+    "instances_24.yaml",
+    "instances_32.yaml"
+  ],
+  "nested": false,
+  "seeds_by_robot_count": {
+    "16": [
+      5000016
+    ],
+    "24": [
+      5000024
+    ],
+    "32": [
+      5000032
+    ]
+  },
+  "rejected_seeds": [
+    {
+      "seed": 3000095,
+      "reason": "collides with a MAPF-GPT eval map"
+    },
+    {
+      "seed": 3000098,
+      "reason": "collides with a MAPF-GPT eval map"
+    },
+    {
+      "seed": 3000134,
+      "reason": "collides with a MAPF-GPT eval map"
+    }
+  ],
+  "forbidden_map_count": 400
+}

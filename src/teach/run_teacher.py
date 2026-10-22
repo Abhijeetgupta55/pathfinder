@@ -335,13 +335,24 @@ def main(argv: list[str] | None = None) -> int:
 
     puzzle_set = args.puzzle_set.resolve()
     maps_path = puzzle_set / "maps.yaml"
-    instances_path = puzzle_set / "instances.yaml"
-    for path in (maps_path, instances_path):
-        if not path.is_file():
-            raise RunnerError(f"puzzle set is missing {path}")
-
+    if not maps_path.is_file():
+        raise RunnerError(f"puzzle set is missing {maps_path}")
     maps = yaml.safe_load(maps_path.read_text(encoding="utf-8"))
-    evaluation_config = yaml.safe_load(instances_path.read_text(encoding="utf-8"))
+
+    # A set whose robot counts have distinct seeds ships one config per count,
+    # because the toolbox's grid_search is a cross product.
+    instance_paths = sorted(puzzle_set.glob("instances_*.yaml"))
+    if not instance_paths:
+        single = puzzle_set / "instances.yaml"
+        if not single.is_file():
+            raise RunnerError(
+                f"puzzle set has no instances.yaml or instances_*.yaml in {puzzle_set}"
+            )
+        instance_paths = [single]
+    configs = [
+        yaml.safe_load(p.read_text(encoding="utf-8")) for p in instance_paths
+    ]
+    evaluation_config = configs[0]
 
     config_path = args.teacher_config or (
         REPO_ROOT / "configs" / "teachers" / f"{args.teacher}.yaml"
@@ -361,37 +372,53 @@ def main(argv: list[str] | None = None) -> int:
 
     existing = load_existing(results_path)
     done = {instance_key(r) for r in existing}
-    needed = maps_still_needed(evaluation_config, done)
 
-    total = (len(evaluation_config["environment"]["map_name"]["grid_search"])
-             * len(evaluation_config["environment"]["num_agents"]["grid_search"])
-             * len(evaluation_config["environment"]["seed"]["grid_search"]))
-    print(f"{args.teacher}: {len(done)}/{total} instances already done, "
-          f"{len(needed)} maps still to run")
+    def count_of(cfg: dict[str, Any]) -> int:
+        env_cfg = cfg["environment"]
+        return (len(env_cfg["map_name"]["grid_search"])
+                * len(env_cfg["num_agents"]["grid_search"])
+                * len(env_cfg["seed"]["grid_search"]))
 
-    if not needed:
+    total = sum(count_of(cfg) for cfg in configs)
+    plans = [(cfg, maps_still_needed(cfg, done)) for cfg in configs]
+    remaining_maps = sum(len(needed) for _, needed in plans)
+    print(f"{args.teacher}: {len(done)}/{total} instances already done across "
+          f"{len(configs)} instance config(s); {remaining_maps} map-blocks still to run")
+
+    records = list(existing)
+    elapsed = 0.0
+
+    if remaining_maps == 0:
         print("nothing to do")
-        records = existing
-        elapsed = 0.0
     else:
         ToolboxRegistry.register_env("Environment", create_logging_env, Environment)
         ToolboxRegistry.register_algorithm(args.teacher, teacher_cls, teacher_cfg_cls)
         ToolboxRegistry.register_run_func(RUN_FUNC_NAME, run_episode_recording_plan)
         ToolboxRegistry.register_maps(maps)
-
         teacher_settings["run_episode_func"] = RUN_FUNC_NAME
-        run_config = json.loads(json.dumps(evaluation_config))
-        run_config["environment"]["map_name"]["grid_search"] = needed
-        run_config["algorithms"] = {args.teacher: teacher_settings}
 
-        started = time.monotonic()
-        fresh = evaluation(run_config, eval_dir=None)
-        elapsed = time.monotonic() - started
+        for cfg, needed in plans:
+            if not needed:
+                continue
+            run_config = json.loads(json.dumps(cfg))
+            run_config["environment"]["map_name"]["grid_search"] = needed
+            run_config["algorithms"] = {args.teacher: teacher_settings}
 
-        # Keep records from earlier runs that this pass did not redo.
-        rerun_maps = set(needed)
-        kept = [r for r in existing if r["env_grid_search"]["map_name"] not in rerun_maps]
-        records = kept + list(fresh)
+            started = time.monotonic()
+            fresh = evaluation(run_config, eval_dir=None)
+            elapsed += time.monotonic() - started
+
+            # Drop only the instances this block actually redid, so blocks for
+            # other robot counts survive untouched.
+            redone = {
+                (m, int(a), int(s))
+                for m in needed
+                for a in cfg["environment"]["num_agents"]["grid_search"]
+                for s in cfg["environment"]["seed"]["grid_search"]
+            }
+            records = [r for r in records if instance_key(r) not in redone]
+            records.extend(fresh)
+
         records.sort(key=instance_key)
         results_path.write_text(json.dumps(records), encoding="utf-8", newline="\n")
 
@@ -404,9 +431,13 @@ def main(argv: list[str] | None = None) -> int:
     write_run_metadata(
         out_dir,
         provenance=provenance,
-        config=run_config if needed else evaluation_config,
+        config={"instance_configs": configs},
         seeds={
-            "instance_seeds": evaluation_config["environment"]["seed"]["grid_search"],
+            "seeds_by_robot_count": {
+                str(cfg["environment"]["num_agents"]["grid_search"]):
+                    cfg["environment"]["seed"]["grid_search"]
+                for cfg in configs
+            },
             "teacher_settings": teacher_settings,
         },
         metrics={"checks": checks, "summary": summary},

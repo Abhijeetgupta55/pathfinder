@@ -122,13 +122,31 @@ def main(argv: list[str] | None = None) -> int:
         encoding="utf-8", newline="\n",
     )
 
-    instances = build_evaluation_config(config, maps)
-    (out_dir / "instances.yaml").write_text(
-        yaml.safe_dump(instances, sort_keys=False), encoding="utf-8", newline="\n"
-    )
+    # One instance config per robot count when they have distinct seeds, since
+    # the toolbox's grid_search is a cross product and cannot pair them up.
+    written_instance_files: list[str] = []
+    if config.is_nested or len(config.num_agents) == 1:
+        instances = build_evaluation_config(config, maps)
+        (out_dir / "instances.yaml").write_text(
+            yaml.safe_dump(instances, sort_keys=False), encoding="utf-8", newline="\n"
+        )
+        written_instance_files.append("instances.yaml")
+    else:
+        for num_agents in config.num_agents:
+            instances = build_evaluation_config(config, maps, num_agents=num_agents)
+            name = f"instances_{num_agents}.yaml"
+            (out_dir / name).write_text(
+                yaml.safe_dump(instances, sort_keys=False), encoding="utf-8", newline="\n"
+            )
+            written_instance_files.append(name)
 
     summary = summarise_counts(config, maps)
     summary["maps"] = [m.as_dict() for m in maps]
+    summary["instance_files"] = written_instance_files
+    summary["nested"] = config.is_nested
+    summary["seeds_by_robot_count"] = {
+        str(k): list(v) for k, v in config.seeds_by_robot_count.items()
+    }
     summary["rejected_seeds"] = [
         {"seed": seed, "reason": reason} for seed, reason in rejected
     ]
@@ -142,7 +160,9 @@ def main(argv: list[str] | None = None) -> int:
             args.config.read_text(encoding="utf-8")))),
         seeds={
             "map_seed_starts": {k: c.map_seed_start for k, c in config.kinds.items()},
-            "instance_seeds": list(config.instance_seeds),
+            "seeds_by_robot_count": {
+                str(k): list(v) for k, v in config.seeds_by_robot_count.items()
+            },
         },
         metrics=summary,
         extra={"config_path": str(args.config.resolve()), "out_dir": str(out_dir)},
