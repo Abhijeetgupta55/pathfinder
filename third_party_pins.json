@@ -1,0 +1,20 @@
+{
+  "MAPF-GPT": {
+    "url": "https://github.com/Cognitive-AI-Systems/MAPF-GPT.git",
+    "commit": "842384ee18902b8e7c880c3f90c5fc8098520522",
+    "mode": "clone",
+    "path": "third_party/MAPF-GPT"
+  },
+  "EECBS": {
+    "url": "https://github.com/Jiaoyang-Li/EECBS.git",
+    "commit": "06ec70585dc4ad73177580a4ef91138335fd4d24",
+    "mode": "clone",
+    "path": "third_party/EECBS"
+  },
+  "pypibt": {
+    "url": "https://github.com/Kei18/pypibt.git",
+    "commit": "a3c97f60413c6619a29a5022969896bc54877edc",
+    "mode": "vendored",
+    "path": "src/teach/vendor/pypibt"
+  }
+}

@@ -1,6 +1,8 @@
-# Normalise to LF in the working tree on every platform. Map files and traces
-# are compared byte-for-byte across runs and machines; a CRLF checkout would
-# silently change those bytes.
+# Normalise to LF in the working tree on every platform. Map files, traces and
+# result summaries are compared byte-for-byte across runs and machines; a CRLF
+# checkout would silently change those bytes. Shell scripts must be LF or they
+# fail under bash with a bad interpreter error.
 * text=auto eol=lf
+*.sh text eol=lf
 *.map text eol=lf
 *.json text eol=lf

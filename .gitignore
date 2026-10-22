@@ -1,5 +1,7 @@
 runs/
 .venv/
+.venv-linux/
+third_party/
 __pycache__/
 *.py[cod]
 *.egg-info/
