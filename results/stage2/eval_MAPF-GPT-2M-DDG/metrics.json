@@ -1,0 +1,8 @@
+{
+  "instances_per_set": {
+    "01-random": 48,
+    "02-mazes": 48,
+    "03-warehouse": 16,
+    "05-puzzles": 144
+  }
+}
