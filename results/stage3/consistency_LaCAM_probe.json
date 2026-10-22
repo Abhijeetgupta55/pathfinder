@@ -1,0 +1,102 @@
+{
+  "episodes": 3,
+  "compared": 3120,
+  "matching": 1487,
+  "match_rate": 0.47660256410256413,
+  "threshold": 0.99,
+  "reports": [
+    {
+      "instance": {
+        "num_agents": 16,
+        "seed": 5000016,
+        "map_name": "teach-maze-seed-3000000"
+      },
+      "offline_rows": 624,
+      "online_rows": 624,
+      "compared": 624,
+      "matching": 394,
+      "match_rate": 0.6314102564102564,
+      "mismatch_token_positions": {
+        "152": 161,
+        "154": 159,
+        "153": 136,
+        "151": 133,
+        "142": 128,
+        "144": 126,
+        "143": 124,
+        "141": 121,
+        "163": 102,
+        "161": 98
+      },
+      "first_mismatch": {
+        "row": 11,
+        "robot_timestep": [
+          0,
+          11
+        ]
+      }
+    },
+    {
+      "instance": {
+        "num_agents": 24,
+        "seed": 5000024,
+        "map_name": "teach-maze-seed-3000000"
+      },
+      "offline_rows": 1056,
+      "online_rows": 1056,
+      "compared": 1056,
+      "matching": 613,
+      "match_rate": 0.5804924242424242,
+      "mismatch_token_positions": {
+        "164": 265,
+        "162": 244,
+        "144": 242,
+        "142": 238,
+        "154": 234,
+        "152": 232,
+        "161": 232,
+        "163": 231,
+        "153": 214,
+        "151": 202
+      },
+      "first_mismatch": {
+        "row": 0,
+        "robot_timestep": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "instance": {
+        "num_agents": 32,
+        "seed": 5000032,
+        "map_name": "teach-maze-seed-3000000"
+      },
+      "offline_rows": 1440,
+      "online_rows": 1440,
+      "compared": 1440,
+      "matching": 480,
+      "match_rate": 0.3333333333333333,
+      "mismatch_token_positions": {
+        "164": 648,
+        "174": 625,
+        "163": 624,
+        "173": 617,
+        "162": 613,
+        "153": 604,
+        "154": 604,
+        "161": 573,
+        "171": 572,
+        "151": 564
+      },
+      "first_mismatch": {
+        "row": 0,
+        "robot_timestep": [
+          0,
+          0
+        ]
+      }
+    }
+  ]
+}
