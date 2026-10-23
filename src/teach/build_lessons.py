@@ -1,0 +1,166 @@
+"""Build matched training sets, one per teacher.
+
+    python src/teach/build_lessons.py --runs runs/stage2 --prefix full_ \
+        --puzzle-set runs/stage2/full --out runs/stage3/lessons
+
+Every teacher gets the same puzzles (those all three solved), the same number of
+lessons, and the same held-out maps, so a student's score reflects its teacher
+rather than its curriculum, its data volume, or an easier validation split.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from pathlib import Path
+from typing import Any
+
+import numpy as np
+import yaml
+
+
+def _repo_root() -> Path:
+    return Path(__file__).resolve().parents[2]
+
+
+for _p in (_repo_root() / "src", _repo_root() / "third_party" / "MAPF-GPT"):
+    if str(_p) not in sys.path:
+        sys.path.insert(0, str(_p))
+
+REPO_ROOT = _repo_root()
+
+from teach.lessons import (  # noqa: E402
+    ROWS_PER_FILE,
+    LessonError,
+    apply_mapf_gpt_filter,
+    generate_raw_lessons,
+    save_raw,
+    split_maps,
+    write_arrow_files,
+)
+from teach.provenance import collect, write_run_metadata  # noqa: E402
+from teach.shared_set import key_of, load_records, solved_keys  # noqa: E402
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--runs", type=Path, required=True)
+    parser.add_argument("--prefix", default="full_")
+    parser.add_argument("--puzzle-set", type=Path, required=True)
+    parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--teachers", nargs="*", default=["LaCAM", "EECBS", "PIBT"])
+    parser.add_argument("--validation-fraction", type=float, default=0.10)
+    parser.add_argument("--split-seed", type=int, default=0)
+    parser.add_argument("--filter-seed", type=int, default=0)
+    parser.add_argument("--rows-per-file", type=int, default=ROWS_PER_FILE)
+    return parser
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = build_parser().parse_args(argv)
+    teachers = list(args.teachers)
+
+    maps = yaml.safe_load((args.puzzle_set / "maps.yaml").read_text(encoding="utf-8"))
+    instance_files = sorted(args.puzzle_set.glob("instances*.yaml"))
+    env = yaml.safe_load(instance_files[0].read_text(encoding="utf-8"))["environment"]
+    obs_radius = int(env["obs_radius"])
+
+    records = {
+        name: load_records(args.runs / f"{args.prefix}{name}" / f"{name}.json")
+        for name in teachers
+    }
+    shared = set.intersection(*(solved_keys(records[n]) for n in teachers))
+    if not shared:
+        raise LessonError("no puzzles were solved by every teacher")
+    print(f"shared solved puzzles: {len(shared)}")
+
+    shared_maps = sorted({key[0] for key in shared})
+    train_maps, validation_maps = split_maps(
+        shared_maps, args.validation_fraction, args.split_seed
+    )
+    print(f"maps: {len(train_maps)} train / {len(validation_maps)} validation "
+          f"(held out whole, never split by lesson)")
+
+    out_dir = args.out.resolve()
+    out_dir.mkdir(parents=True, exist_ok=True)
+
+    raw: dict[str, Any] = {}
+    for name in teachers:
+        chosen = [r for r in records[name] if key_of(r) in shared]
+        tokens, actions, metadata = generate_raw_lessons(name, chosen, maps, obs_radius)
+        raw[name] = (tokens, actions, metadata)
+        save_raw(out_dir / name / "raw", tokens, actions, metadata)
+        print(f"{name}: {len(tokens)} raw lessons")
+
+    summary: dict[str, Any] = {
+        "shared_puzzles": len(shared),
+        "train_maps": len(train_maps),
+        "validation_maps": len(validation_maps),
+        "teachers": {},
+    }
+
+    train_set = set(train_maps)
+    filtered: dict[str, dict[str, tuple[np.ndarray, np.ndarray]]] = {}
+    for name in teachers:
+        tokens, actions, metadata = raw[name]
+        is_train = np.array([m.map_name in train_set for m in metadata])
+        parts: dict[str, tuple[np.ndarray, np.ndarray]] = {}
+        for split, mask in (("train", is_train), ("validation", ~is_train)):
+            sub_tokens, sub_actions, stats = apply_mapf_gpt_filter(
+                tokens[mask], actions[mask], args.filter_seed
+            )
+            parts[split] = (sub_tokens, sub_actions)
+            summary["teachers"].setdefault(name, {})[f"{split}_filter"] = stats
+        filtered[name] = parts
+
+    # Equal volume: truncate every teacher to the smallest, so a student cannot
+    # win on data quantity.
+    for split in ("train", "validation"):
+        smallest = min(len(filtered[n][split][0]) for n in teachers)
+        shards = smallest // args.rows_per_file
+        if shards == 0:
+            raise LessonError(
+                f"{split}: smallest teacher has {smallest} lessons, fewer than one "
+                f"{args.rows_per_file}-row shard; lower --rows-per-file or widen the set"
+            )
+        capped = shards * args.rows_per_file
+        print(f"{split}: capping every teacher to {capped} lessons "
+              f"({shards} x {args.rows_per_file})")
+        for name in teachers:
+            tokens, actions = filtered[name][split]
+            written = write_arrow_files(
+                tokens[:capped], actions[:capped],
+                out_dir / name / split, args.rows_per_file,
+            )
+            summary["teachers"][name][f"{split}_lessons"] = capped
+            summary["teachers"][name][f"{split}_files"] = len(written)
+
+    summary["train_map_names"] = train_maps
+    summary["validation_map_names"] = validation_maps
+
+    provenance = collect(REPO_ROOT, required_third_party=("MAPF-GPT",))
+    write_run_metadata(
+        out_dir, provenance=provenance,
+        config={"teachers": teachers, "validation_fraction": args.validation_fraction,
+                "rows_per_file": args.rows_per_file},
+        seeds={"split_seed": args.split_seed, "filter_seed": args.filter_seed},
+        metrics=summary,
+        extra={"puzzle_set": str(args.puzzle_set), "patched_encoder": True},
+    )
+
+    print()
+    header = f"{'teacher':<10}{'raw':>12}{'train':>12}{'val':>10}{'files':>8}"
+    print(header)
+    print("-" * len(header))
+    for name in teachers:
+        row = summary["teachers"][name]
+        print(f"{name:<10}{len(raw[name][0]):>12}{row['train_lessons']:>12}"
+              f"{row['validation_lessons']:>10}"
+              f"{row['train_files'] + row['validation_files']:>8}")
+    print(f"\nwrote {out_dir}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

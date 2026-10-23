@@ -1,4 +1,4 @@
-"""Turn teacher solutions into MAPF-GPT training lessons.
+﻿"""Turn teacher solutions into MAPF-GPT training lessons.
 
 A *lesson* is one (256-token observation, ground-truth action) pair: what one
 robot saw at one step, and what the teacher did. Lessons are produced by
@@ -29,6 +29,7 @@ from __future__ import annotations
 import hashlib
 import json
 import sys
+from copy import deepcopy
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Iterator, Sequence
@@ -141,7 +142,7 @@ def generate_raw_lessons(
         ``(tokens, actions, metadata)`` before any deduplication or wait
         balancing, so teachability sees what the teacher actually did.
     """
-    from tokenizer.generate_observations import ObservationGenerator
+    from teach.generate_observations_patched import ObservationGenerator
     from tokenizer.parameters import InputParameters
 
     usable = [r for r in records if float(r["metrics"].get("CSR", 1)) >= 1]
@@ -152,10 +153,14 @@ def generate_raw_lessons(
     # name changes, so feeding it map-major order keeps that cache useful.
     usable = sorted(usable, key=instance_key)
 
-    generator = ObservationGenerator(maps, usable, InputParameters())
-    tokens, actions = generator.generate_observations(0, len(usable))
-
+    # Metadata first, and the generator gets its own copy. generate_observations
+    # MUTATES what it is handed: it appends a trailing 0 to every made_actions
+    # list, to give the final cell an action. Computing metadata afterwards
+    # would see that extra action and count one lesson too many per robot, and a
+    # second call on the same records would append again.
     metadata = list(iter_metadata(teacher, usable, obs_radius))
+    generator = ObservationGenerator(maps, deepcopy(usable), InputParameters())
+    tokens, actions = generator.generate_observations(0, len(usable))
     if len(metadata) != len(tokens):
         raise LessonError(
             f"{teacher}: metadata/lesson mismatch ({len(metadata)} vs {len(tokens)}); "

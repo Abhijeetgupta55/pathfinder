@@ -1,0 +1,506 @@
+{
+  "episodes": 20,
+  "compared": 19912,
+  "matching": 19805,
+  "match_rate": 0.9946263559662515,
+  "threshold": 0.99,
+  "reports": [
+    {
+      "instance": {
+        "num_agents": 16,
+        "seed": 5000016,
+        "map_name": "teach-maze-seed-3000000"
+      },
+      "offline_rows": 624,
+      "online_rows": 624,
+      "compared": 624,
+      "matching": 618,
+      "match_rate": 0.9903846153846154,
+      "mismatch_token_positions": {
+        "159": 3,
+        "139": 2,
+        "129": 1
+      },
+      "first_mismatch": {
+        "row": 38,
+        "robot_timestep": [
+          0,
+          38
+        ]
+      }
+    },
+    {
+      "instance": {
+        "num_agents": 24,
+        "seed": 5000024,
+        "map_name": "teach-maze-seed-3000000"
+      },
+      "offline_rows": 1056,
+      "online_rows": 1056,
+      "compared": 1056,
+      "matching": 1054,
+      "match_rate": 0.9981060606060606,
+      "mismatch_token_positions": {
+        "139": 1,
+        "129": 1
+      },
+      "first_mismatch": {
+        "row": 219,
+        "robot_timestep": [
+          4,
+          43
+        ]
+      }
+    },
+    {
+      "instance": {
+        "num_agents": 32,
+        "seed": 5000032,
+        "map_name": "teach-maze-seed-3000000"
+      },
+      "offline_rows": 1440,
+      "online_rows": 1440,
+      "compared": 1440,
+      "matching": 1430,
+      "match_rate": 0.9930555555555556,
+      "mismatch_token_positions": {
+        "179": 3,
+        "149": 2,
+        "139": 2,
+        "129": 1,
+        "169": 1,
+        "159": 1
+      },
+      "first_mismatch": {
+        "row": 44,
+        "robot_timestep": [
+          0,
+          44
+        ]
+      }
+    },
+    {
+      "instance": {
+        "num_agents": 16,
+        "seed": 5000016,
+        "map_name": "teach-maze-seed-3000001"
+      },
+      "offline_rows": 592,
+      "online_rows": 592,
+      "compared": 592,
+      "matching": 586,
+      "match_rate": 0.9898648648648649,
+      "mismatch_token_positions": {
+        "149": 4,
+        "129": 1,
+        "139": 1
+      },
+      "first_mismatch": {
+        "row": 73,
+        "robot_timestep": [
+          1,
+          36
+        ]
+      }
+    },
+    {
+      "instance": {
+        "num_agents": 24,
+        "seed": 5000024,
+        "map_name": "teach-maze-seed-3000001"
+      },
+      "offline_rows": 816,
+      "online_rows": 816,
+      "compared": 816,
+      "matching": 813,
+      "match_rate": 0.9963235294117647,
+      "mismatch_token_positions": {
+        "159": 1,
+        "139": 1,
+        "129": 1
+      },
+      "first_mismatch": {
+        "row": 67,
+        "robot_timestep": [
+          1,
+          33
+        ]
+      }
+    },
+    {
+      "instance": {
+        "num_agents": 32,
+        "seed": 5000032,
+        "map_name": "teach-maze-seed-3000001"
+      },
+      "offline_rows": 1216,
+      "online_rows": 1216,
+      "compared": 1216,
+      "matching": 1205,
+      "match_rate": 0.990953947368421,
+      "mismatch_token_positions": {
+        "169": 4,
+        "139": 3,
+        "179": 3,
+        "149": 2,
+        "129": 2,
+        "159": 2,
+        "199": 1
+      },
+      "first_mismatch": {
+        "row": 37,
+        "robot_timestep": [
+          0,
+          37
+        ]
+      }
+    },
+    {
+      "instance": {
+        "num_agents": 16,
+        "seed": 5000016,
+        "map_name": "teach-maze-seed-3000002"
+      },
+      "offline_rows": 624,
+      "online_rows": 624,
+      "compared": 624,
+      "matching": 623,
+      "match_rate": 0.9983974358974359,
+      "mismatch_token_positions": {
+        "129": 1
+      },
+      "first_mismatch": {
+        "row": 194,
+        "robot_timestep": [
+          4,
+          38
+        ]
+      }
+    },
+    {
+      "instance": {
+        "num_agents": 24,
+        "seed": 5000024,
+        "map_name": "teach-maze-seed-3000002"
+      },
+      "offline_rows": 888,
+      "online_rows": 888,
+      "compared": 888,
+      "matching": 885,
+      "match_rate": 0.9966216216216216,
+      "mismatch_token_positions": {
+        "149": 1,
+        "179": 1,
+        "129": 1
+      },
+      "first_mismatch": {
+        "row": 36,
+        "robot_timestep": [
+          0,
+          36
+        ]
+      }
+    },
+    {
+      "instance": {
+        "num_agents": 32,
+        "seed": 5000032,
+        "map_name": "teach-maze-seed-3000002"
+      },
+      "offline_rows": 1344,
+      "online_rows": 1344,
+      "compared": 1344,
+      "matching": 1337,
+      "match_rate": 0.9947916666666666,
+      "mismatch_token_positions": {
+        "169": 3,
+        "159": 1,
+        "189": 1,
+        "129": 1,
+        "139": 1
+      },
+      "first_mismatch": {
+        "row": 125,
+        "robot_timestep": [
+          2,
+          41
+        ]
+      }
+    },
+    {
+      "instance": {
+        "num_agents": 16,
+        "seed": 5000016,
+        "map_name": "teach-maze-seed-3000003"
+      },
+      "offline_rows": 736,
+      "online_rows": 736,
+      "compared": 736,
+      "matching": 734,
+      "match_rate": 0.9972826086956522,
+      "mismatch_token_positions": {
+        "179": 1,
+        "129": 1
+      },
+      "first_mismatch": {
+        "row": 137,
+        "robot_timestep": [
+          2,
+          45
+        ]
+      }
+    },
+    {
+      "instance": {
+        "num_agents": 24,
+        "seed": 5000024,
+        "map_name": "teach-maze-seed-3000003"
+      },
+      "offline_rows": 1008,
+      "online_rows": 1008,
+      "compared": 1008,
+      "matching": 1004,
+      "match_rate": 0.996031746031746,
+      "mismatch_token_positions": {
+        "139": 2,
+        "149": 1,
+        "129": 1
+      },
+      "first_mismatch": {
+        "row": 377,
+        "robot_timestep": [
+          8,
+          41
+        ]
+      }
+    },
+    {
+      "instance": {
+        "num_agents": 32,
+        "seed": 5000032,
+        "map_name": "teach-maze-seed-3000003"
+      },
+      "offline_rows": 1632,
+      "online_rows": 1632,
+      "compared": 1632,
+      "matching": 1623,
+      "match_rate": 0.9944852941176471,
+      "mismatch_token_positions": {
+        "169": 3,
+        "179": 2,
+        "159": 2,
+        "129": 1,
+        "149": 1
+      },
+      "first_mismatch": {
+        "row": 509,
+        "robot_timestep": [
+          9,
+          50
+        ]
+      }
+    },
+    {
+      "instance": {
+        "num_agents": 16,
+        "seed": 5000016,
+        "map_name": "teach-maze-seed-3000004"
+      },
+      "offline_rows": 576,
+      "online_rows": 576,
+      "compared": 576,
+      "matching": 572,
+      "match_rate": 0.9930555555555556,
+      "mismatch_token_positions": {
+        "139": 3,
+        "129": 1
+      },
+      "first_mismatch": {
+        "row": 35,
+        "robot_timestep": [
+          0,
+          35
+        ]
+      }
+    },
+    {
+      "instance": {
+        "num_agents": 24,
+        "seed": 5000024,
+        "map_name": "teach-maze-seed-3000004"
+      },
+      "offline_rows": 1104,
+      "online_rows": 1104,
+      "compared": 1104,
+      "matching": 1101,
+      "match_rate": 0.9972826086956522,
+      "mismatch_token_positions": {
+        "129": 1,
+        "149": 1,
+        "159": 1
+      },
+      "first_mismatch": {
+        "row": 137,
+        "robot_timestep": [
+          2,
+          45
+        ]
+      }
+    },
+    {
+      "instance": {
+        "num_agents": 32,
+        "seed": 5000032,
+        "map_name": "teach-maze-seed-3000004"
+      },
+      "offline_rows": 1760,
+      "online_rows": 1760,
+      "compared": 1760,
+      "matching": 1753,
+      "match_rate": 0.9960227272727272,
+      "mismatch_token_positions": {
+        "139": 3,
+        "149": 2,
+        "129": 1,
+        "169": 1
+      },
+      "first_mismatch": {
+        "row": 54,
+        "robot_timestep": [
+          0,
+          54
+        ]
+      }
+    },
+    {
+      "instance": {
+        "num_agents": 16,
+        "seed": 5000016,
+        "map_name": "teach-maze-seed-3000005"
+      },
+      "offline_rows": 528,
+      "online_rows": 528,
+      "compared": 528,
+      "matching": 522,
+      "match_rate": 0.9886363636363636,
+      "mismatch_token_positions": {
+        "179": 1,
+        "139": 1,
+        "169": 1,
+        "149": 1,
+        "129": 1,
+        "189": 1
+      },
+      "first_mismatch": {
+        "row": 65,
+        "robot_timestep": [
+          1,
+          32
+        ]
+      }
+    },
+    {
+      "instance": {
+        "num_agents": 24,
+        "seed": 5000024,
+        "map_name": "teach-maze-seed-3000005"
+      },
+      "offline_rows": 1008,
+      "online_rows": 1008,
+      "compared": 1008,
+      "matching": 1000,
+      "match_rate": 0.9920634920634921,
+      "mismatch_token_positions": {
+        "169": 5,
+        "159": 3,
+        "129": 2,
+        "139": 2,
+        "189": 1,
+        "179": 1
+      },
+      "first_mismatch": {
+        "row": 251,
+        "robot_timestep": [
+          5,
+          41
+        ]
+      }
+    },
+    {
+      "instance": {
+        "num_agents": 32,
+        "seed": 5000032,
+        "map_name": "teach-maze-seed-3000005"
+      },
+      "offline_rows": 1408,
+      "online_rows": 1408,
+      "compared": 1408,
+      "matching": 1404,
+      "match_rate": 0.9971590909090909,
+      "mismatch_token_positions": {
+        "179": 1,
+        "159": 1,
+        "129": 1,
+        "139": 1
+      },
+      "first_mismatch": {
+        "row": 131,
+        "robot_timestep": [
+          2,
+          43
+        ]
+      }
+    },
+    {
+      "instance": {
+        "num_agents": 16,
+        "seed": 5000016,
+        "map_name": "teach-maze-seed-3000006"
+      },
+      "offline_rows": 592,
+      "online_rows": 592,
+      "compared": 592,
+      "matching": 587,
+      "match_rate": 0.9915540540540541,
+      "mismatch_token_positions": {
+        "159": 1,
+        "129": 1,
+        "189": 1,
+        "179": 1,
+        "149": 1
+      },
+      "first_mismatch": {
+        "row": 36,
+        "robot_timestep": [
+          0,
+          36
+        ]
+      }
+    },
+    {
+      "instance": {
+        "num_agents": 24,
+        "seed": 5000024,
+        "map_name": "teach-maze-seed-3000006"
+      },
+      "offline_rows": 960,
+      "online_rows": 960,
+      "compared": 960,
+      "matching": 954,
+      "match_rate": 0.99375,
+      "mismatch_token_positions": {
+        "169": 2,
+        "189": 2,
+        "139": 1,
+        "129": 1
+      },
+      "first_mismatch": {
+        "row": 79,
+        "robot_timestep": [
+          1,
+          39
+        ]
+      }
+    }
+  ]
+}

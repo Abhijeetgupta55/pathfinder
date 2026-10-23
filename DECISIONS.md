@@ -38,6 +38,20 @@ One line per judgement call made without stopping to ask, newest last.
   budget. Three candidate maze seeds were rejected for hashing equal to a
   MAPF-GPT evaluation map, so the guard against training on their test set is
   not theoretical.
+- **2026-10-23** **MAPF-GPT encodes the same observation two different ways.**
+  Its offline dataset builder (`tokenizer/generate_observations.py`) orders the
+  neighbouring-agent slots by cost-to-go path distance; its inference encoder
+  (`gpt/observation_generator.cpp::get_agents_info`) orders them by Manhattan
+  distance. The slots are positional in the 256-token sequence, so this is a
+  different observation: 0.4766 token-for-token match on our pilot, with 0 rows
+  differing in neighbour *set* and 108/300 differing only in *order*. The skew
+  grows with crowding and with maze structure, and teachers reach those states
+  at different rates (PIBT rarely survives crowded mazes), so leaving it would
+  bias the teacher ranking itself. Patched the dataset side to Manhattan
+  ordering (`src/teach/generate_observations_patched.py`, see PATCHES.md);
+  inference is left alone because the released checkpoints were already
+  evaluated through it. Match rate after the patch: 0.9942. **Our students are
+  trained without this skew, the released models with it.**
 - **2026-10-22** Evaluation subset is 256 instances per model (01-random 16 maps
   x {16,32,64}; 02-mazes likewise; 03-warehouse seeds 0-7 x {32,96}; 05-puzzles
   16 maps x 3 seeds x {2,3,4}), keeping each set's shipped max_episode_steps of

@@ -44,7 +44,7 @@ def offline_lessons_for(
     record: dict[str, Any], maps: dict[str, str]
 ) -> tuple[np.ndarray, np.ndarray]:
     """Offline tokens for one instance, in (robot, timestep) order."""
-    from tokenizer.generate_observations import ObservationGenerator
+    from teach.generate_observations_patched import ObservationGenerator
     from tokenizer.parameters import InputParameters
 
     generator = ObservationGenerator(maps, [record], InputParameters())
