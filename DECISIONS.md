@@ -52,6 +52,16 @@ One line per judgement call made without stopping to ask, newest last.
   inference is left alone because the released checkpoints were already
   evaluated through it. Match rate after the patch: 0.9942. **Our students are
   trained without this skew, the released models with it.**
+- **2026-10-23 (fixed before any student finished training)** **Checkpoint
+  selection rule.** For each student the reported checkpoint is the one with the
+  **lowest validation loss on the held-out maps**, the same rule for all three.
+  Benchmark scores from Stage 5 are never used to choose a checkpoint: the
+  evaluation subset is the thing being measured, and picking a checkpoint by it
+  would turn the test set into a validation set and quietly inflate every
+  student's result. The **final-step** checkpoint is also evaluated and reported
+  as a clearly labelled secondary row, so the choice is visible rather than
+  hidden. Validation loss comes from the held-out *maps* (37 of 367), not held
+  out lessons, so it measures generalisation to unseen layouts.
 - **2026-10-23** Training shards hold 2**17 rows as specified; **validation
   shards hold 2**14**. MAPF-GPT's loader requires equal row counts only *within*
   a folder (it pre-allocates from the first file and `copy_()`s the rest), and
