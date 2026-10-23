@@ -1,4 +1,4 @@
-"""Build matched training sets, one per teacher.
+﻿"""Build matched training sets, one per teacher.
 
     python src/teach/build_lessons.py --runs runs/stage2 --prefix full_ \
         --puzzle-set runs/stage2/full --out runs/stage3/lessons
@@ -54,6 +54,10 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--split-seed", type=int, default=0)
     parser.add_argument("--filter-seed", type=int, default=0)
     parser.add_argument("--rows-per-file", type=int, default=ROWS_PER_FILE)
+    # Validation gets its own shard size. MAPF-GPT's loader only requires equal
+    # row counts WITHIN a folder, and validation is a tenth of the maps, so a
+    # 2**17 shard would not fill once.
+    parser.add_argument("--validation-rows-per-file", type=int, default=2 ** 14)
     return parser
 
 
@@ -117,21 +121,23 @@ def main(argv: list[str] | None = None) -> int:
     # Equal volume: truncate every teacher to the smallest, so a student cannot
     # win on data quantity.
     for split in ("train", "validation"):
+        rows_per_file = (args.rows_per_file if split == "train"
+                         else args.validation_rows_per_file)
         smallest = min(len(filtered[n][split][0]) for n in teachers)
-        shards = smallest // args.rows_per_file
+        shards = smallest // rows_per_file
         if shards == 0:
             raise LessonError(
                 f"{split}: smallest teacher has {smallest} lessons, fewer than one "
-                f"{args.rows_per_file}-row shard; lower --rows-per-file or widen the set"
+                f"{rows_per_file}-row shard; lower the shard size or widen the set"
             )
-        capped = shards * args.rows_per_file
+        capped = shards * rows_per_file
         print(f"{split}: capping every teacher to {capped} lessons "
-              f"({shards} x {args.rows_per_file})")
+              f"({shards} x {rows_per_file})")
         for name in teachers:
             tokens, actions = filtered[name][split]
             written = write_arrow_files(
                 tokens[:capped], actions[:capped],
-                out_dir / name / split, args.rows_per_file,
+                out_dir / name / split, rows_per_file,
             )
             summary["teachers"][name][f"{split}_lessons"] = capped
             summary["teachers"][name][f"{split}_files"] = len(written)

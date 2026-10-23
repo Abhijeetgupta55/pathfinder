@@ -52,6 +52,13 @@ One line per judgement call made without stopping to ask, newest last.
   inference is left alone because the released checkpoints were already
   evaluated through it. Match rate after the patch: 0.9942. **Our students are
   trained without this skew, the released models with it.**
+- **2026-10-23** Training shards hold 2**17 rows as specified; **validation
+  shards hold 2**14**. MAPF-GPT's loader requires equal row counts only *within*
+  a folder (it pre-allocates from the first file and `copy_()`s the rest), and
+  train and validation are separate folders. Validation is a tenth of the maps,
+  so the smallest teacher has ~37.6k validation lessons and a 2**17 shard would
+  never fill once. A short shard is dropped rather than padded, since padding
+  would invent lessons no teacher taught.
 - **2026-10-22** Evaluation subset is 256 instances per model (01-random 16 maps
   x {16,32,64}; 02-mazes likewise; 03-warehouse seeds 0-7 x {32,96}; 05-puzzles
   16 maps x 3 seeds x {2,3,4}), keeping each set's shipped max_episode_steps of

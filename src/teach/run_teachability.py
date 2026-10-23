@@ -1,4 +1,4 @@
-"""Measure teachability for each teacher and write results/teachability.csv.
+﻿"""Measure teachability for each teacher and write results/teachability.csv.
 
     python src/teach/run_teachability.py --lessons runs/stage3/lessons \
         --out results/teachability.csv
@@ -54,6 +54,10 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--min-coverage", type=float, default=0.05)
     parser.add_argument("--sample-seed", type=int, default=0)
+    parser.add_argument(
+        "--coarsening", default=None, choices=["L0", "L1", "L2"],
+        help="override the automatic choice; used for sensitivity checks",
+    )
     return parser
 
 
@@ -76,7 +80,7 @@ def main(argv: list[str] | None = None) -> int:
     for name, (tokens, actions, maps, _) in per_teacher.items():
         levels.append(choose_coarsening(tokens, actions, maps, args.min_coverage))
     order = [COARSEN_NONE, "L1", "L2"]
-    level = max(levels, key=order.index)
+    level = args.coarsening or max(levels, key=order.index)
     print(f"coarsening: {level}"
           + ("" if level == COARSEN_NONE
              else "  (full observations repeat too rarely to measure)"))
