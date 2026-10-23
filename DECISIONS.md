@@ -52,6 +52,22 @@ One line per judgement call made without stopping to ask, newest last.
   inference is left alone because the released checkpoints were already
   evaluated through it. Match rate after the patch: 0.9942. **Our students are
   trained without this skew, the released models with it.**
+- **2026-10-23 (pre-registered while the first student was at ~iter 300 of 3000;
+  no student benchmark result existed yet)** **Three analysis decisions, fixed
+  in advance so they cannot be chosen to suit the numbers:**
+  1. **Primary comparison is 01-random and 02-mazes**, on CSR and ISR.
+     03-warehouse is reported but labelled **"at ceiling"** — every baseline
+     scores 1.000 there, so it cannot separate anything. 05-puzzles is reported
+     but labelled **"2-4 robots, out of training range"** — the students see
+     16/24/32 robots, so it measures extrapolation, not the thing taught.
+  2. **With one seed, overlapping 95% intervals mean "no detectable
+     difference".** Only non-overlapping intervals are reported as a
+     difference. A point-estimate ordering between two students whose intervals
+     overlap is noise until a second seed says otherwise.
+  3. **Train and validation losses are quoted only from `estimate_loss`
+     evaluations** (every 250 steps, averaged over `eval_iters` batches), never
+     from the per-iteration loss printed each step, which is a single
+     mini-batch and far noisier.
 - **2026-10-23 (fixed before any student finished training)** **Checkpoint
   selection rule.** For each student the reported checkpoint is the one with the
   **lowest validation loss on the held-out maps**, the same rule for all three.
