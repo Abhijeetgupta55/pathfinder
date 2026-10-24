@@ -1,0 +1,122 @@
+[
+  {
+    "model": "student-LaCAM-sampled",
+    "eval_set": "01-random",
+    "episodes": 48,
+    "wait_share": 0.7922900920288679,
+    "stuck_not_on_goal_share": 0.052408854166666664,
+    "motionless_share": 0.74609375,
+    "ISR": 0.8232421875,
+    "CSR": 0.3541666666666667
+  },
+  {
+    "model": "student-LaCAM-sampled",
+    "eval_set": "02-mazes",
+    "episodes": 48,
+    "wait_share": 0.7999534900720628,
+    "stuck_not_on_goal_share": 0.14095052083333334,
+    "motionless_share": 0.7174479166666666,
+    "ISR": 0.6376953125,
+    "CSR": 0.125
+  },
+  {
+    "model": "student-LaCAM-greedy",
+    "eval_set": "01-random",
+    "episodes": 48,
+    "wait_share": 0.9421895345052084,
+    "stuck_not_on_goal_share": 0.6526692708333334,
+    "motionless_share": 0.9993489583333334,
+    "ISR": 0.3466796875,
+    "CSR": 0.0
+  },
+  {
+    "model": "student-LaCAM-greedy",
+    "eval_set": "02-mazes",
+    "episodes": 48,
+    "wait_share": 0.9429423014322916,
+    "stuck_not_on_goal_share": 0.7317708333333334,
+    "motionless_share": 1.0,
+    "ISR": 0.2682291666666667,
+    "CSR": 0.0
+  },
+  {
+    "model": "student-EECBS-sampled",
+    "eval_set": "01-random",
+    "episodes": 48,
+    "wait_share": 0.8226023688193115,
+    "stuck_not_on_goal_share": 0.09700520833333333,
+    "motionless_share": 0.7763671875,
+    "ISR": 0.771484375,
+    "CSR": 0.22916666666666666
+  },
+  {
+    "model": "student-EECBS-sampled",
+    "eval_set": "02-mazes",
+    "episodes": 48,
+    "wait_share": 0.8422715158173532,
+    "stuck_not_on_goal_share": 0.22102864583333334,
+    "motionless_share": 0.8017578125,
+    "ISR": 0.5885416666666666,
+    "CSR": 0.020833333333333332
+  },
+  {
+    "model": "student-EECBS-greedy",
+    "eval_set": "01-random",
+    "episodes": 48,
+    "wait_share": 0.9346110026041666,
+    "stuck_not_on_goal_share": 0.5960286458333334,
+    "motionless_share": 0.9967447916666666,
+    "ISR": 0.4007161458333333,
+    "CSR": 0.0
+  },
+  {
+    "model": "student-EECBS-greedy",
+    "eval_set": "02-mazes",
+    "episodes": 48,
+    "wait_share": 0.9336471557617188,
+    "stuck_not_on_goal_share": 0.6975911458333334,
+    "motionless_share": 0.9944661458333334,
+    "ISR": 0.296875,
+    "CSR": 0.0
+  },
+  {
+    "model": "student-PIBT-sampled",
+    "eval_set": "01-random",
+    "episodes": 48,
+    "wait_share": 0.7170899762288081,
+    "stuck_not_on_goal_share": 0.06477864583333333,
+    "motionless_share": 0.6106770833333334,
+    "ISR": 0.84375,
+    "CSR": 0.5625
+  },
+  {
+    "model": "student-PIBT-sampled",
+    "eval_set": "02-mazes",
+    "episodes": 48,
+    "wait_share": 0.7715867241478415,
+    "stuck_not_on_goal_share": 0.11295572916666667,
+    "motionless_share": 0.7216796875,
+    "ISR": 0.7119140625,
+    "CSR": 0.22916666666666666
+  },
+  {
+    "model": "student-PIBT-greedy",
+    "eval_set": "01-random",
+    "episodes": 48,
+    "wait_share": 0.8917986425638259,
+    "stuck_not_on_goal_share": 0.5263671875,
+    "motionless_share": 0.9352213541666666,
+    "ISR": 0.4700520833333333,
+    "CSR": 0.08333333333333333
+  },
+  {
+    "model": "student-PIBT-greedy",
+    "eval_set": "02-mazes",
+    "episodes": 48,
+    "wait_share": 0.8899863422780797,
+    "stuck_not_on_goal_share": 0.5628255208333334,
+    "motionless_share": 0.9661458333333334,
+    "ISR": 0.4228515625,
+    "CSR": 0.041666666666666664
+  }
+]

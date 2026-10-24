@@ -1,0 +1,72 @@
+{
+  "label_alignment": [
+    {
+      "teacher": "LaCAM",
+      "sampled": 1000,
+      "checked": 966,
+      "terminal_skipped": 34,
+      "mismatches": 0,
+      "alignment": 1.0,
+      "examples": []
+    },
+    {
+      "teacher": "EECBS",
+      "sampled": 1000,
+      "checked": 961,
+      "terminal_skipped": 39,
+      "mismatches": 0,
+      "alignment": 1.0,
+      "examples": []
+    },
+    {
+      "teacher": "PIBT",
+      "sampled": 1000,
+      "checked": 968,
+      "terminal_skipped": 32,
+      "mismatches": 0,
+      "alignment": 1.0,
+      "examples": []
+    }
+  ],
+  "policy_entropy": [
+    {
+      "student": "LaCAM",
+      "own": {
+        "lessons": 4096,
+        "mean_entropy_bits": 0.36371481977403164,
+        "mean_top1_probability": 0.9167762845754623
+      },
+      "pooled": {
+        "lessons": 4096,
+        "mean_entropy_bits": 0.42360187135636806,
+        "mean_top1_probability": 0.8995099849998951
+      }
+    },
+    {
+      "student": "EECBS",
+      "own": {
+        "lessons": 4096,
+        "mean_entropy_bits": 0.49201279133558273,
+        "mean_top1_probability": 0.8577661141753197
+      },
+      "pooled": {
+        "lessons": 4096,
+        "mean_entropy_bits": 0.5249604620039463,
+        "mean_top1_probability": 0.8507472015917301
+      }
+    },
+    {
+      "student": "PIBT",
+      "own": {
+        "lessons": 4096,
+        "mean_entropy_bits": 0.4709214586764574,
+        "mean_top1_probability": 0.8483928479254246
+      },
+      "pooled": {
+        "lessons": 4096,
+        "mean_entropy_bits": 0.43007779866456985,
+        "mean_top1_probability": 0.8552498631179333
+      }
+    }
+  ]
+}

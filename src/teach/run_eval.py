@@ -50,14 +50,36 @@ def is_learned(model: str) -> bool:
     return model in RELEASED_MODELS or model.startswith("student-")
 
 
-def register(model: str, device: str, num_process: int, weights: str | None) -> dict[str, Any]:
+def make_greedy() -> None:
+    """Make the student take its most likely action instead of sampling.
+
+    ``MAPFGPTInference.act`` calls ``GPT.act`` without passing ``do_sample``,
+    which defaults to True, so there is no configuration route to greedy
+    decoding. Rather than edit MAPF-GPT, bind the default here: same weights,
+    same observations, only the tie between sampling and argmax changes.
+    """
+    from gpt.model import GPT
+
+    original = GPT.act
+
+    def greedy_act(self, idx, do_sample=True, generator=None):
+        return original(self, idx, do_sample=False, generator=generator)
+
+    GPT.act = greedy_act
+
+
+def register(
+    model: str, device: str, num_process: int, weights: str | None,
+    log_actions: bool = False,
+) -> dict[str, Any]:
     """Register the environment and the algorithm; return its toolbox settings."""
     from pogema_toolbox.create_env import Environment
     from pogema_toolbox.registry import ToolboxRegistry
 
-    from create_env import create_eval_env
+    from create_env import create_eval_env, create_logging_env
 
-    ToolboxRegistry.register_env("Environment", create_eval_env, Environment)
+    env_factory = create_logging_env if log_actions else create_eval_env
+    ToolboxRegistry.register_env("Environment", env_factory, Environment)
 
     if is_learned(model):
         from gpt.inference import MAPFGPTInference, MAPFGPTInferenceConfig
@@ -115,6 +137,16 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--weights", default=None)
     parser.add_argument("--num-process", type=int, default=8)
     parser.add_argument("--sets", nargs="*", default=None)
+    parser.add_argument(
+        "--greedy", action="store_true",
+        help="take the argmax action instead of sampling, to test whether "
+             "sampling noise drives the ranking",
+    )
+    parser.add_argument(
+        "--log-actions", action="store_true",
+        help="use create_logging_env so made_actions and init_positions are "
+             "recorded; needed for wait-share and stuck-share analysis",
+    )
     return parser
 
 
@@ -142,7 +174,13 @@ def main(argv: list[str] | None = None) -> int:
     out_dir.mkdir(parents=True, exist_ok=True)
 
     set_names = args.sets or sorted(p.stem for p in SUBSET_DIR.glob("*.yaml"))
-    settings = register(args.model, device, args.num_process, args.weights)
+    settings = register(args.model, device, args.num_process, args.weights,
+                        log_actions=args.log_actions)
+    if args.greedy:
+        if not is_learned(args.model):
+            raise EvalError("--greedy only applies to learned models")
+        make_greedy()
+        print("greedy decoding: do_sample=False")
     ToolboxRegistry.register_maps(load_subset_maps())
 
     totals: dict[str, Any] = {}
@@ -181,6 +219,8 @@ def main(argv: list[str] | None = None) -> int:
             "device": device,
             "wall_clock_sec": elapsed_total,
             "total_instances": sum(totals.values()),
+            "greedy": bool(args.greedy),
+            "log_actions": bool(args.log_actions),
         },
     )
     print(f"\n{args.model}: {sum(totals.values())} instances on {device} "

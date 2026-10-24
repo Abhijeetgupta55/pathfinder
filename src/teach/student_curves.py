@@ -48,7 +48,9 @@ def select(rows: list[dict[str, float]], out_dir: Path, dagger_type: str = "stan
     final = max(rows, key=lambda r: r["step"])
 
     def checkpoint_for(step: int) -> str | None:
-        path = out_dir / f"ckpt_{dagger_type}_{step}.pt"
+        # Absolute: the evaluator runs with its working directory set to the
+        # MAPF-GPT root, so a path relative to the repo would not resolve there.
+        path = (out_dir / f"ckpt_{dagger_type}_{step}.pt").resolve()
         return str(path) if path.is_file() else None
 
     return {

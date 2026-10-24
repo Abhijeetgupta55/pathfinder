@@ -1,0 +1,345 @@
+{
+  "curves": {
+    "seed1_LaCAM": [
+      {
+        "step": 0,
+        "train_loss": 4.261,
+        "val_loss": 4.256,
+        "train_accuracy": 0.0,
+        "val_accuracy": 0.0
+      },
+      {
+        "step": 250,
+        "train_loss": 0.3896,
+        "val_loss": 0.4102,
+        "train_accuracy": 0.8963,
+        "val_accuracy": 0.8918
+      },
+      {
+        "step": 500,
+        "train_loss": 0.2801,
+        "val_loss": 0.3023,
+        "train_accuracy": 0.9094,
+        "val_accuracy": 0.9027
+      },
+      {
+        "step": 750,
+        "train_loss": 0.2801,
+        "val_loss": 0.302,
+        "train_accuracy": 0.9109,
+        "val_accuracy": 0.9
+      },
+      {
+        "step": 1000,
+        "train_loss": 0.2638,
+        "val_loss": 0.277,
+        "train_accuracy": 0.9143,
+        "val_accuracy": 0.9115
+      },
+      {
+        "step": 1250,
+        "train_loss": 0.2701,
+        "val_loss": 0.2791,
+        "train_accuracy": 0.9129,
+        "val_accuracy": 0.9086
+      },
+      {
+        "step": 1500,
+        "train_loss": 0.2524,
+        "val_loss": 0.2572,
+        "train_accuracy": 0.9172,
+        "val_accuracy": 0.917
+      },
+      {
+        "step": 1750,
+        "train_loss": 0.2577,
+        "val_loss": 0.2598,
+        "train_accuracy": 0.9187,
+        "val_accuracy": 0.915
+      },
+      {
+        "step": 2000,
+        "train_loss": 0.2575,
+        "val_loss": 0.2754,
+        "train_accuracy": 0.9117,
+        "val_accuracy": 0.9119
+      },
+      {
+        "step": 2250,
+        "train_loss": 0.2365,
+        "val_loss": 0.2584,
+        "train_accuracy": 0.9137,
+        "val_accuracy": 0.9141
+      },
+      {
+        "step": 2500,
+        "train_loss": 0.2512,
+        "val_loss": 0.2439,
+        "train_accuracy": 0.9178,
+        "val_accuracy": 0.9193
+      },
+      {
+        "step": 2750,
+        "train_loss": 0.242,
+        "val_loss": 0.2647,
+        "train_accuracy": 0.9158,
+        "val_accuracy": 0.9111
+      },
+      {
+        "step": 3000,
+        "train_loss": 0.224,
+        "val_loss": 0.2281,
+        "train_accuracy": 0.925,
+        "val_accuracy": 0.9234
+      }
+    ],
+    "seed1_EECBS": [
+      {
+        "step": 0,
+        "train_loss": 4.2604,
+        "val_loss": 4.2581,
+        "train_accuracy": 0.0,
+        "val_accuracy": 0.0
+      },
+      {
+        "step": 250,
+        "train_loss": 0.4522,
+        "val_loss": 0.4896,
+        "train_accuracy": 0.8441,
+        "val_accuracy": 0.8266
+      },
+      {
+        "step": 500,
+        "train_loss": 0.3863,
+        "val_loss": 0.3829,
+        "train_accuracy": 0.8295,
+        "val_accuracy": 0.8363
+      },
+      {
+        "step": 750,
+        "train_loss": 0.3677,
+        "val_loss": 0.3779,
+        "train_accuracy": 0.8434,
+        "val_accuracy": 0.841
+      },
+      {
+        "step": 1000,
+        "train_loss": 0.3709,
+        "val_loss": 0.3777,
+        "train_accuracy": 0.8391,
+        "val_accuracy": 0.8393
+      },
+      {
+        "step": 1250,
+        "train_loss": 0.3378,
+        "val_loss": 0.3573,
+        "train_accuracy": 0.8547,
+        "val_accuracy": 0.8467
+      },
+      {
+        "step": 1500,
+        "train_loss": 0.3516,
+        "val_loss": 0.3825,
+        "train_accuracy": 0.8512,
+        "val_accuracy": 0.8297
+      },
+      {
+        "step": 1750,
+        "train_loss": 0.3364,
+        "val_loss": 0.3348,
+        "train_accuracy": 0.8479,
+        "val_accuracy": 0.8508
+      },
+      {
+        "step": 2000,
+        "train_loss": 0.3354,
+        "val_loss": 0.3594,
+        "train_accuracy": 0.8543,
+        "val_accuracy": 0.8441
+      },
+      {
+        "step": 2250,
+        "train_loss": 0.3385,
+        "val_loss": 0.3487,
+        "train_accuracy": 0.851,
+        "val_accuracy": 0.8482
+      },
+      {
+        "step": 2500,
+        "train_loss": 0.3315,
+        "val_loss": 0.3317,
+        "train_accuracy": 0.8512,
+        "val_accuracy": 0.8533
+      },
+      {
+        "step": 2750,
+        "train_loss": 0.3235,
+        "val_loss": 0.3445,
+        "train_accuracy": 0.8543,
+        "val_accuracy": 0.8469
+      },
+      {
+        "step": 3000,
+        "train_loss": 0.3232,
+        "val_loss": 0.3635,
+        "train_accuracy": 0.8555,
+        "val_accuracy": 0.8361
+      }
+    ],
+    "seed1_PIBT": [
+      {
+        "step": 0,
+        "train_loss": 4.2578,
+        "val_loss": 4.257,
+        "train_accuracy": 0.0,
+        "val_accuracy": 0.0
+      },
+      {
+        "step": 250,
+        "train_loss": 0.6153,
+        "val_loss": 0.6196,
+        "train_accuracy": 0.7998,
+        "val_accuracy": 0.7953
+      },
+      {
+        "step": 500,
+        "train_loss": 0.445,
+        "val_loss": 0.448,
+        "train_accuracy": 0.8164,
+        "val_accuracy": 0.8109
+      },
+      {
+        "step": 750,
+        "train_loss": 0.4266,
+        "val_loss": 0.457,
+        "train_accuracy": 0.8152,
+        "val_accuracy": 0.8064
+      },
+      {
+        "step": 1000,
+        "train_loss": 0.3874,
+        "val_loss": 0.4028,
+        "train_accuracy": 0.8236,
+        "val_accuracy": 0.8178
+      },
+      {
+        "step": 1250,
+        "train_loss": 0.3515,
+        "val_loss": 0.3827,
+        "train_accuracy": 0.8305,
+        "val_accuracy": 0.8209
+      },
+      {
+        "step": 1500,
+        "train_loss": 0.3666,
+        "val_loss": 0.3731,
+        "train_accuracy": 0.8215,
+        "val_accuracy": 0.818
+      },
+      {
+        "step": 1750,
+        "train_loss": 0.3397,
+        "val_loss": 0.3581,
+        "train_accuracy": 0.8328,
+        "val_accuracy": 0.8275
+      },
+      {
+        "step": 2000,
+        "train_loss": 0.3486,
+        "val_loss": 0.3475,
+        "train_accuracy": 0.8256,
+        "val_accuracy": 0.8297
+      },
+      {
+        "step": 2250,
+        "train_loss": 0.3347,
+        "val_loss": 0.3508,
+        "train_accuracy": 0.8209,
+        "val_accuracy": 0.8248
+      },
+      {
+        "step": 2500,
+        "train_loss": 0.3342,
+        "val_loss": 0.3541,
+        "train_accuracy": 0.8277,
+        "val_accuracy": 0.827
+      },
+      {
+        "step": 2750,
+        "train_loss": 0.3315,
+        "val_loss": 0.354,
+        "train_accuracy": 0.8313,
+        "val_accuracy": 0.8246
+      },
+      {
+        "step": 3000,
+        "train_loss": 0.3336,
+        "val_loss": 0.3606,
+        "train_accuracy": 0.8309,
+        "val_accuracy": 0.8199
+      }
+    ]
+  },
+  "selected": {
+    "seed1_LaCAM": {
+      "best": {
+        "step": 3000,
+        "train_loss": 0.224,
+        "val_loss": 0.2281,
+        "train_accuracy": 0.925,
+        "val_accuracy": 0.9234,
+        "gap": -0.0040999999999999925,
+        "checkpoint": "/root/pathfinder/runs/stage4/student_seed1_LaCAM/ckpt_standard_3000.pt"
+      },
+      "final": {
+        "step": 3000,
+        "train_loss": 0.224,
+        "val_loss": 0.2281,
+        "train_accuracy": 0.925,
+        "val_accuracy": 0.9234,
+        "gap": -0.0040999999999999925,
+        "checkpoint": "/root/pathfinder/runs/stage4/student_seed1_LaCAM/ckpt_standard_3000.pt"
+      }
+    },
+    "seed1_EECBS": {
+      "best": {
+        "step": 2500,
+        "train_loss": 0.3315,
+        "val_loss": 0.3317,
+        "train_accuracy": 0.8512,
+        "val_accuracy": 0.8533,
+        "gap": -0.00019999999999997797,
+        "checkpoint": "/root/pathfinder/runs/stage4/student_seed1_EECBS/ckpt_standard_2500.pt"
+      },
+      "final": {
+        "step": 3000,
+        "train_loss": 0.3232,
+        "val_loss": 0.3635,
+        "train_accuracy": 0.8555,
+        "val_accuracy": 0.8361,
+        "gap": -0.0403,
+        "checkpoint": "/root/pathfinder/runs/stage4/student_seed1_EECBS/ckpt_standard_3000.pt"
+      }
+    },
+    "seed1_PIBT": {
+      "best": {
+        "step": 2000,
+        "train_loss": 0.3486,
+        "val_loss": 0.3475,
+        "train_accuracy": 0.8256,
+        "val_accuracy": 0.8297,
+        "gap": 0.0011000000000000454,
+        "checkpoint": "/root/pathfinder/runs/stage4/student_seed1_PIBT/ckpt_standard_2000.pt"
+      },
+      "final": {
+        "step": 3000,
+        "train_loss": 0.3336,
+        "val_loss": 0.3606,
+        "train_accuracy": 0.8309,
+        "val_accuracy": 0.8199,
+        "gap": -0.02699999999999997,
+        "checkpoint": "/root/pathfinder/runs/stage4/student_seed1_PIBT/ckpt_standard_3000.pt"
+      }
+    }
+  }
+}
