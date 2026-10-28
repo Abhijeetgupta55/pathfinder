@@ -1,0 +1,15 @@
+{
+  "sets": [
+    "01-random",
+    "02-mazes",
+    "03-warehouse",
+    "05-puzzles"
+  ],
+  "algorithm_settings": {
+    "name": "MAPF-GPT",
+    "path_to_weights": "/root/pathfinder/runs/stage4/student_LaCAM/ckpt_standard_3000.pt",
+    "device": "cuda",
+    "parallel_backend": "sequential",
+    "num_process": 1
+  }
+}
