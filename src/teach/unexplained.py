@@ -234,3 +234,46 @@ def kind_breakdown(kinds: np.ndarray) -> dict[str, int]:
     for code in kinds.tolist():
         counts[KIND_NAMES[code]] += 1
     return {name: counts[name] for name in KIND_NAMES.values()}
+
+
+def training_lessons(
+    tokens: np.ndarray,
+    actions: Sequence[int],
+    map_names: Sequence[str],
+    train_maps: Sequence[str],
+    filter_seed: int,
+    count: int,
+) -> tuple[np.ndarray, np.ndarray, list[str]]:
+    """The training lessons ``build_lessons.py`` wrote, rebuilt from the raw ones.
+
+    Same steps, same order: keep the training maps, run MAPF-GPT's dedup and
+    wait cap (:func:`teach.lessons.apply_mapf_gpt_filter`) with the same seed,
+    then truncate to ``count``. The filter drops map names, so each kept lesson
+    is given the map of the first raw lesson with the same observation, which is
+    the one dedup keeps. That lets intervals still bootstrap over maps.
+
+    Raises:
+        UnexplainedError: if no lesson is on a training map, or fewer than
+            ``count`` lessons survive the filter.
+    """
+    from teach.lessons import apply_mapf_gpt_filter, token_hash
+
+    train = set(train_maps)
+    mask = np.array([name in train for name in map_names], dtype=bool)
+    if not mask.any():
+        raise UnexplainedError("no lesson lies on a training map")
+    sub_tokens = np.asarray(tokens)[mask]
+    sub_maps = [name for name, keep in zip(map_names, mask) if keep]
+
+    first_map: dict[str, str] = {}
+    for row, name in zip(sub_tokens, sub_maps):
+        first_map.setdefault(token_hash(row), name)
+
+    kept_tokens, kept_actions, _ = apply_mapf_gpt_filter(
+        sub_tokens, np.asarray(actions)[mask], filter_seed)
+    if len(kept_tokens) < count:
+        raise UnexplainedError(
+            f"only {len(kept_tokens)} lessons survive the filter, fewer than {count}")
+    kept_tokens, kept_actions = kept_tokens[:count], kept_actions[:count]
+    kept_maps = [first_map[token_hash(row)] for row in kept_tokens]
+    return kept_tokens, kept_actions, kept_maps

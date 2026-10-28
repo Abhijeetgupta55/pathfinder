@@ -19,6 +19,7 @@ from teach.unexplained import (
     UnexplainedError,
     classify_moves,
     summarise,
+    training_lessons,
     unexplained_mask,
     window_index,
 )
@@ -190,6 +191,31 @@ def test_summary_rejects_no_lessons():
                   np.array([], dtype=bool), [], 10, 0)
 
 
+# --- training lessons --------------------------------------------------------
+
+
+def test_training_lessons_keep_train_maps_and_credit_the_first_copy():
+    a, b, c = obs(goal=(3, 0)), obs(goal=(0, 3)), obs(goal=(2, 2))
+    tokens = np.asarray([a, a, b, c], dtype=np.int8)
+    maps = ["m1", "m2", "m2", "held_out"]
+    kept, actions, kept_maps = training_lessons(tokens, [UP, UP, LEFT, UP], maps,
+                                                ["m1", "m2"], 0, 2)
+    assert len(kept) == 2                     # a's duplicate and c are gone
+    by_goal = {int(row[COST2GO_TOKENS + 3]): name for row, name in zip(kept, kept_maps)}
+    assert by_goal == {tok(0): "m1", tok(3): "m2"}   # a credited to m1, its first copy
+
+
+def test_training_lessons_refuse_a_count_the_filter_cannot_supply():
+    tokens = np.asarray([obs(), obs(goal=(0, 3))], dtype=np.int8)
+    with pytest.raises(UnexplainedError, match="fewer than 3"):
+        training_lessons(tokens, [UP, LEFT], ["m1", "m1"], ["m1"], 0, 3)
+
+
+def test_training_lessons_need_a_training_map():
+    with pytest.raises(UnexplainedError, match="training map"):
+        training_lessons(np.asarray([obs()], dtype=np.int8), [UP], ["m1"], ["m9"], 0, 1)
+
+
 # --- config ------------------------------------------------------------------
 
 
@@ -197,6 +223,10 @@ GOOD_CONFIG = """\
 lessons_dir: runs/stage3/lessons
 teachers: [LaCAM, EECBS, PIBT]
 near_threshold: 2
+sensitivity_thresholds: [1, 2, 3, 5]
+lessons_summary: results/stage3/lessons_summary.json
+filter_seed: 0
+train_lessons: 262144
 bootstrap_iterations: 100
 seed: 0
 out_dir: runs/unexplained
@@ -215,6 +245,9 @@ def test_repository_config_loads():
     (GOOD_CONFIG.replace("near_threshold: 2", "near_threshold: -1"), "near_threshold"),
     (GOOD_CONFIG.replace("near_threshold: 2", "near_threshold: true"), "near_threshold"),
     (GOOD_CONFIG.replace("[LaCAM, EECBS, PIBT]", "[]"), "teachers"),
+    (GOOD_CONFIG.replace("[1, 2, 3, 5]", "[1, -2]"), "sensitivity_thresholds"),
+    (GOOD_CONFIG.replace("[1, 2, 3, 5]", "[]"), "sensitivity_thresholds"),
+    (GOOD_CONFIG.replace("train_lessons: 262144", "train_lessons: 0"), "train_lessons"),
 ])
 def test_bad_config_raises(tmp_path, text, message):
     path = tmp_path / "config.yaml"
