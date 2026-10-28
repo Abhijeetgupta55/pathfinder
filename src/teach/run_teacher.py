@@ -87,7 +87,7 @@ def maps_still_needed(
 
 def _required_for(teacher: str) -> tuple[str, ...]:
     """Which pinned dependencies a given teacher actually uses."""
-    if teacher == "LaCAM":
+    if teacher in ("LaCAM", "LaCAM-fast"):
         return ("MAPF-GPT",)
     if teacher == "EECBS":
         return ("MAPF-GPT", "EECBS")

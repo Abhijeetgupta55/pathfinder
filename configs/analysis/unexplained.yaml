@@ -1,0 +1,10 @@
+# Unexplained teacher moves: waits off goal and detours with no robot nearby.
+# Reads the raw (pre-dedup) lessons from build_lessons.py, as teachability does.
+lessons_dir: runs/stage3/lessons
+teachers: [LaCAM, EECBS, PIBT]
+# "Nearby" = another robot within this Manhattan distance; matches the `near`
+# stratum of teachability v2.
+near_threshold: 2
+bootstrap_iterations: 2000
+seed: 0
+out_dir: runs/unexplained

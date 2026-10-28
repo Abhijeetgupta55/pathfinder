@@ -122,6 +122,24 @@ class LacamTeacher(TeacherBase):
         return [[(int(r), int(c)) for r, c in path] for path in parsed]
 
 
+class LacamFastTeacherConfig(LacamTeacherConfig):
+    """LaCAM with a 1-second budget instead of 10.
+
+    lacam3 is anytime: it finds a first solution quickly and spends the rest of
+    its budget refining it, so a shorter budget gives rougher plans from the
+    same algorithm, which still sees the whole map.
+    """
+
+    name: Literal["LaCAM-fast"] = "LaCAM-fast"
+    timeouts: list = [1.0]
+
+
+class LacamFastTeacher(LacamTeacher):
+    """The fourth teacher: :class:`LacamTeacher` under a 1-second budget."""
+
+    name = "LaCAM-fast"
+
+
 # ---------------------------------------------------------------------------
 # EECBS
 # ---------------------------------------------------------------------------
@@ -349,6 +367,7 @@ def _ensure_mapf_gpt_importable() -> None:
 #: Every adapter, by the name used in configs and result files.
 TEACHERS: dict[str, tuple[type[TeacherBase], type[TeacherConfigBase]]] = {
     "LaCAM": (LacamTeacher, LacamTeacherConfig),
+    "LaCAM-fast": (LacamFastTeacher, LacamFastTeacherConfig),
     "EECBS": (EecbsTeacher, EecbsTeacherConfig),
     "PIBT": (PibtTeacher, PibtTeacherConfig),
     "IndependentAStar": (IndependentAStarBaseline, IndependentAStarConfig),

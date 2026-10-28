@@ -3,6 +3,13 @@
     python src/teach/build_lessons.py --runs runs/stage2 --prefix full_ \
         --puzzle-set runs/stage2/full --out runs/stage3/lessons
 
+A teacher added later is built on the original set, split and lesson counts:
+
+    python src/teach/build_lessons.py --runs runs/stage2 --prefix full_ \
+        --puzzle-set runs/stage2/full --out runs/stage3/lessons_lacam_fast \
+        --teachers LaCAM-fast --shared-teachers LaCAM EECBS PIBT \
+        --train-lessons 262144 --validation-lessons 32768
+
 Every teacher gets the same puzzles (those all three solved), the same number of
 lessons, and the same held-out maps, so a student's score reflects its teacher
 rather than its curriculum, its data volume, or an easier validation split.
@@ -50,6 +57,17 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--puzzle-set", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--teachers", nargs="*", default=["LaCAM", "EECBS", "PIBT"])
+    # A teacher added later must be taught on the ORIGINAL shared set and split,
+    # not on a set its own failures would shrink. --shared-teachers names the
+    # teachers that define the set; every --teachers entry must solve all of it.
+    parser.add_argument("--shared-teachers", nargs="*", default=None,
+                        help="teachers whose common solved puzzles form the set "
+                             "(default: --teachers)")
+    # Fixed lesson counts, to match students already trained. Without them the
+    # cap is the smallest teacher in this run, which for a single new teacher
+    # would be its own size, not the size the other students saw.
+    parser.add_argument("--train-lessons", type=int, default=None)
+    parser.add_argument("--validation-lessons", type=int, default=None)
     parser.add_argument("--validation-fraction", type=float, default=0.10)
     parser.add_argument("--split-seed", type=int, default=0)
     parser.add_argument("--filter-seed", type=int, default=0)
@@ -70,14 +88,22 @@ def main(argv: list[str] | None = None) -> int:
     env = yaml.safe_load(instance_files[0].read_text(encoding="utf-8"))["environment"]
     obs_radius = int(env["obs_radius"])
 
+    shared_teachers = list(args.shared_teachers or teachers)
     records = {
         name: load_records(args.runs / f"{args.prefix}{name}" / f"{name}.json")
-        for name in teachers
+        for name in dict.fromkeys(teachers + shared_teachers)
     }
-    shared = set.intersection(*(solved_keys(records[n]) for n in teachers))
+    shared = set.intersection(*(solved_keys(records[n]) for n in shared_teachers))
     if not shared:
         raise LessonError("no puzzles were solved by every teacher")
-    print(f"shared solved puzzles: {len(shared)}")
+    for name in teachers:
+        missed = shared - solved_keys(records[name])
+        if missed:
+            raise LessonError(
+                f"{name} did not solve {len(missed)} of the {len(shared)} shared "
+                f"puzzles (e.g. {sorted(missed)[0]}); its lessons would not match "
+                f"the set defined by {shared_teachers}")
+    print(f"shared solved puzzles: {len(shared)} (defined by {shared_teachers})")
 
     shared_maps = sorted({key[0] for key in shared})
     train_maps, validation_maps = split_maps(
@@ -124,7 +150,19 @@ def main(argv: list[str] | None = None) -> int:
         rows_per_file = (args.rows_per_file if split == "train"
                          else args.validation_rows_per_file)
         smallest = min(len(filtered[n][split][0]) for n in teachers)
-        shards = smallest // rows_per_file
+        fixed = args.train_lessons if split == "train" else args.validation_lessons
+        if fixed is not None:
+            if fixed % rows_per_file != 0:
+                raise LessonError(
+                    f"{split}: {fixed} lessons is not a whole number of "
+                    f"{rows_per_file}-row shards")
+            if smallest < fixed:
+                raise LessonError(
+                    f"{split}: asked for {fixed} lessons per teacher but the "
+                    f"smallest teacher has only {smallest}")
+            shards = fixed // rows_per_file
+        else:
+            shards = smallest // rows_per_file
         if shards == 0:
             raise LessonError(
                 f"{split}: smallest teacher has {smallest} lessons, fewer than one "
@@ -148,7 +186,10 @@ def main(argv: list[str] | None = None) -> int:
     provenance = collect(REPO_ROOT, required_third_party=("MAPF-GPT",))
     write_run_metadata(
         out_dir, provenance=provenance,
-        config={"teachers": teachers, "validation_fraction": args.validation_fraction,
+        config={"teachers": teachers, "shared_teachers": shared_teachers,
+                "train_lessons": args.train_lessons,
+                "validation_lessons": args.validation_lessons,
+                "validation_fraction": args.validation_fraction,
                 "rows_per_file": args.rows_per_file},
         seeds={"split_seed": args.split_seed, "filter_seed": args.filter_seed},
         metrics=summary,

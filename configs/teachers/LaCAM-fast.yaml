@@ -1,0 +1,8 @@
+# Fourth teacher: LaCAM with a 1 s budget instead of 10 s. Same solver and
+# settings as LaCAM.yaml otherwise, so the time budget is the only difference.
+name: LaCAM-fast
+parallel_backend: balanced_dask
+num_process: 8
+timeouts: [1.0]
+lacam_lib_path: third_party/MAPF-GPT/lacam/liblacam.so
+check_plans: true

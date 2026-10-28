@@ -210,7 +210,27 @@ def test_scenario_is_written_column_first():
 
 
 def test_registry_lists_every_adapter():
-    assert set(TEACHERS) == {"LaCAM", "EECBS", "PIBT", "IndependentAStar"}
+    assert set(TEACHERS) == {"LaCAM", "LaCAM-fast", "EECBS", "PIBT", "IndependentAStar"}
+
+
+def test_lacam_fast_differs_from_lacam_only_in_budget():
+    fast_cls, fast_cfg_cls = TEACHERS["LaCAM-fast"]
+    fast, base = fast_cfg_cls(), LacamTeacherConfig()
+    assert issubclass(fast_cls, LacamTeacher) and fast_cls.name == "LaCAM-fast"
+    assert fast.name == "LaCAM-fast" and fast.timeouts == [1.0]
+    assert base.timeouts == [10.0]
+    assert fast.dict(exclude={"name", "timeouts"}) == base.dict(exclude={"name", "timeouts"})
+
+
+def test_lacam_fast_config_file_matches_lacam_except_budget():
+    import yaml
+
+    load = lambda name: yaml.safe_load(
+        (REPO_ROOT / "configs" / "teachers" / f"{name}.yaml").read_text(encoding="utf-8"))
+    fast, base = load("LaCAM-fast"), load("LaCAM")
+    assert fast.pop("name") == "LaCAM-fast" and base.pop("name") == "LaCAM"
+    assert fast.pop("timeouts") == [1.0] and base.pop("timeouts") == [10.0]
+    assert fast == base
 
 
 # --- planned vs logged: the check that catches a quietly-wrong plan ----------
