@@ -43,6 +43,7 @@ Conventions that apply to every file here:
 
 | file | contents |
 | --- | --- |
+| `stage2/full_<TEACHER>/<TEACHER>.json` | **every plan the teacher produced**, one record per puzzle, with the paths it took. This is the raw teacher output the lessons are built from |
 | `stage2/teacher_quality_full.json` | SoC / lower bound per teacher, on the shared solved set and the full set |
 | `stage2/shared_set_full.json` | which of the 1200 puzzles each teacher solved, and the 851 all three solved |
 | `stage2/full_puzzle_set/maps.yaml` | the 400 training maps (<= 21x21) |
@@ -74,6 +75,7 @@ Conventions that apply to every file here:
 | `stage5/eval_student-<T>-greedy/` | the same, with `do_sample=False` |
 | `rollout_stats.json` | wait share and stuck share, sampled vs greedy |
 | `alternatives_check.json` | label alignment and policy entropy |
+| `checkpoints/student-<TEACHER>-seed{0,1}.pt` | **the six reported student weights**, 2.1 MB each, selected by lowest validation loss |
 
 Each `eval_*` folder holds `01-random.json`, `02-mazes.json`,
 `03-warehouse.json`, `05-puzzles.json` (one record per instance), plus
@@ -171,19 +173,24 @@ runnable, and run the sweep as three evaluations per N:
 
 ```bash
 .venv-linux/bin/python src/teach/run_eval.py \
-    --model student-PIBT --weights /root/pathfinder/runs/stage4/student_PIBT/ckpt_standard_2500.pt \
+    --model student-PIBT --weights "$PWD/results/checkpoints/student-PIBT-seed0.pt" \
     --sets 01-random 02-mazes --out runs/stage6/breaker_N5_PIBT
 ```
 
-Checkpoints, per student (the reported ones, by lowest validation loss):
+The six reported checkpoints are committed under `results/checkpoints/`, so
+nothing needs to be copied from anyone. They are the ones selected by lowest
+validation loss (`DECISIONS.md`), and each carries its own `iter_num` and
+`best_val_loss` so you can confirm which it is:
 
 | student | seed 0 | seed 1 |
 | --- | --- | --- |
-| LaCAM | `runs/stage4/student_LaCAM/ckpt_standard_3000.pt` | `student_seed1_LaCAM/ckpt_standard_3000.pt` |
-| EECBS | `runs/stage4/student_EECBS/ckpt_standard_2500.pt` | `student_seed1_EECBS/ckpt_standard_2500.pt` |
-| PIBT | `runs/stage4/student_PIBT/ckpt_standard_2500.pt` | `student_seed1_PIBT/ckpt_standard_2000.pt` |
+| LaCAM | step 3000, val 0.2283 | step 3000, val 0.2281 |
+| EECBS | step 2500, val 0.3489 | step 2500, val 0.3317 |
+| PIBT | step 2500, val 0.3403 | step 2000, val 0.3475 |
 
-`runs/` is gitignored, so the checkpoints are on the WSL box only — ask Abhi.
+Running an evaluation *does* need the Linux setup — `run_eval.py` imports
+MAPF-GPT's model code and wants CUDA. The failure analysis in Part 1 does not.
+
 Compare against the no-breaker rows already in `comparison.csv`; do not re-run
 the baseline, or the comparison picks up a different sampling draw as well as
 your change.
@@ -192,19 +199,25 @@ your change.
 
 ## Task 3 — teacher behaviour, and a fourth teacher
 
-**Part 1, unexplained moves.** This reads the lessons, which are **not in git**
-(587 MB of `.arrow`). They are at `runs/stage3/lessons/<TEACHER>/{train,validation}/`
-on the WSL box. To rebuild them from the committed puzzle set:
+**Part 1, unexplained moves.** This reads the **raw** lessons, which are the one
+thing in this study too big for git: `runs/stage3/lessons/<TEACHER>/raw/`,
+367 MB across the three teachers (**93 MB zipped**). Ask Abhi for
 
 ```bash
-.venv-linux/bin/python src/teach/build_lessons.py \
-    --runs runs/stage2 --prefix full_ \
-    --puzzle-set results/stage2/full_puzzle_set \
-    --out runs/stage3/lessons
+tar -czf lessons_raw.tgz -C runs/stage3/lessons */raw     # ~10 s, 93 MB
 ```
 
-That needs the teacher runs too (`runs/stage2/full_<TEACHER>/`), so it is
-cheaper to copy the folder from Abhi than to regenerate.
+and unpack it into `runs/stage3/lessons/`. That is `raw_lessons.npz` (tokens and
+actions) plus `raw_metadata.json` (map name and interaction flag per lesson) —
+`load_raw` in `src/teach/run_teachability.py` reads both.
+
+**This part needs no Linux setup and no compiling.** `teachability.py`,
+`teachability_v2.py` and `run_teachability.py` import numpy and the standard
+library only — nothing from `third_party/`, no `liblacam.so`, no GPU. It runs on
+a plain Windows Python with numpy installed.
+
+The `.arrow` shards under `train/` and `validation/` are a *different* 221 MB and
+are only needed to train a model. Do not ask for those for Part 1.
 
 Most of your Part 1 already exists in `src/teach/teachability_v2.py`:
 
@@ -273,13 +286,15 @@ step 4 while anything else is training on it.
 
 ## What is deliberately not committed
 
-| not in git | why | where it is |
+| not in git | why | how to get it |
 | --- | --- | --- |
-| `runs/` | 750 MB+ | the WSL box, `/root/pathfinder/runs/` |
-| `runs/stage3/lessons/` | 587 MB of `.arrow` | same; rebuild command above |
-| `runs/stage4/*.pt` | checkpoints, 162 MB | same |
+| `runs/stage3/lessons/*/raw/` | 367 MB (93 MB zipped) | **ask Abhi** — the only transfer anyone actually needs |
+| `runs/stage3/lessons/*/{train,validation}/` | 221 MB of `.arrow` | rebuild with `build_lessons.py`, or ask |
+| the other 100+ checkpoints | 162 MB, and only 6 are reported | the six reported ones are committed |
 | `third_party/` | pinned clones | `bash scripts/setup_third_party.sh` |
 | `.venv-linux/` | 5 GB | see the top-level `README.md` |
 
-Per-instance result records *are* committed (14 MB total), which is what makes
-every number in `SUMMARY.md` recomputable from a clone.
+Everything else is committed: per-instance result records, the evaluation maps,
+the teachers' own plans, and the six reported student checkpoints (51 MB in
+all). That is deliberate — every number in `SUMMARY.md` is recomputable from a
+clone, and the only file transfer this project needs is the raw lessons.
