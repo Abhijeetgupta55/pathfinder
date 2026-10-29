@@ -1,0 +1,86 @@
+{
+  "created_utc": "2026-10-29T13:39:18+00:00",
+  "repo": {
+    "commit": "6eb04718b996f16a4bb17189f86d4284d3a23602",
+    "dirty": false
+  },
+  "third_party": {
+    "MAPF-GPT": {
+      "name": "MAPF-GPT",
+      "url": "https://github.com/Cognitive-AI-Systems/MAPF-GPT.git",
+      "commit": "842384ee18902b8e7c880c3f90c5fc8098520522",
+      "mode": "clone",
+      "path": "third_party/MAPF-GPT",
+      "checked_out_commit": "842384ee18902b8e7c880c3f90c5fc8098520522",
+      "dirty": true,
+      "present": true
+    },
+    "EECBS": {
+      "name": "EECBS",
+      "url": "https://github.com/Jiaoyang-Li/EECBS.git",
+      "commit": "06ec70585dc4ad73177580a4ef91138335fd4d24",
+      "mode": "clone",
+      "path": "third_party/EECBS",
+      "checked_out_commit": "06ec70585dc4ad73177580a4ef91138335fd4d24",
+      "dirty": false,
+      "present": true
+    },
+    "pypibt": {
+      "name": "pypibt",
+      "url": "https://github.com/Kei18/pypibt.git",
+      "commit": "a3c97f60413c6619a29a5022969896bc54877edc",
+      "mode": "vendored",
+      "path": "src/teach/vendor/pypibt",
+      "present": true
+    }
+  },
+  "package_versions": {
+    "pogema": "1.4.0",
+    "pogema-toolbox": "0.1.1",
+    "torch": "2.1.2",
+    "numpy": "1.26.4",
+    "pydantic": "1.9.1",
+    "pyarrow": "25.0.1"
+  },
+  "torch_build": {
+    "installed": true,
+    "version": "2.1.2+cu121",
+    "cuda_version": "12.1",
+    "cuda_available": true,
+    "device_count": 1
+  },
+  "python_version": "3.10.22",
+  "platform": "Linux-6.6.114.1-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+  "pip_freeze_file": "pip_freeze.txt",
+  "seeds": {
+    "seeds_by_robot_count": {
+      "[16]": [
+        5000016
+      ],
+      "[24]": [
+        5000024
+      ],
+      "[32]": [
+        5000032
+      ]
+    },
+    "teacher_settings": {
+      "name": "LaCAM-fast",
+      "parallel_backend": "balanced_dask",
+      "num_process": 8,
+      "timeouts": [
+        1.0
+      ],
+      "lacam_lib_path": "third_party/MAPF-GPT/lacam/liblacam.so",
+      "check_plans": true,
+      "run_episode_func": "teacher_with_plan"
+    }
+  },
+  "extra": {
+    "teacher": "LaCAM-fast",
+    "puzzle_set": "/mnt/d/College/AI/pathfinder/results/stage2/full_puzzle_set",
+    "wall_clock_sec": 195.094082085001,
+    "instances": 1200,
+    "device": "cpu"
+  }
+}

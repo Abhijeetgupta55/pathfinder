@@ -1,0 +1,119 @@
+{
+  "curves": {
+    "LaCAM-fast": [
+      {
+        "step": 0,
+        "train_loss": 4.2589,
+        "val_loss": 4.2564,
+        "train_accuracy": 0.0,
+        "val_accuracy": 0.0
+      },
+      {
+        "step": 250,
+        "train_loss": 0.4407,
+        "val_loss": 0.4279,
+        "train_accuracy": 0.8828,
+        "val_accuracy": 0.8859
+      },
+      {
+        "step": 500,
+        "train_loss": 0.322,
+        "val_loss": 0.3325,
+        "train_accuracy": 0.8883,
+        "val_accuracy": 0.8938
+      },
+      {
+        "step": 750,
+        "train_loss": 0.2402,
+        "val_loss": 0.2896,
+        "train_accuracy": 0.9227,
+        "val_accuracy": 0.9125
+      },
+      {
+        "step": 1000,
+        "train_loss": 0.2607,
+        "val_loss": 0.2466,
+        "train_accuracy": 0.9172,
+        "val_accuracy": 0.9211
+      },
+      {
+        "step": 1250,
+        "train_loss": 0.255,
+        "val_loss": 0.2859,
+        "train_accuracy": 0.9164,
+        "val_accuracy": 0.9109
+      },
+      {
+        "step": 1500,
+        "train_loss": 0.2299,
+        "val_loss": 0.2612,
+        "train_accuracy": 0.925,
+        "val_accuracy": 0.9148
+      },
+      {
+        "step": 1750,
+        "train_loss": 0.2128,
+        "val_loss": 0.2508,
+        "train_accuracy": 0.9344,
+        "val_accuracy": 0.9148
+      },
+      {
+        "step": 2000,
+        "train_loss": 0.227,
+        "val_loss": 0.268,
+        "train_accuracy": 0.9273,
+        "val_accuracy": 0.9117
+      },
+      {
+        "step": 2250,
+        "train_loss": 0.2237,
+        "val_loss": 0.2889,
+        "train_accuracy": 0.9297,
+        "val_accuracy": 0.9086
+      },
+      {
+        "step": 2500,
+        "train_loss": 0.2311,
+        "val_loss": 0.2536,
+        "train_accuracy": 0.9172,
+        "val_accuracy": 0.918
+      },
+      {
+        "step": 2750,
+        "train_loss": 0.2385,
+        "val_loss": 0.2344,
+        "train_accuracy": 0.9219,
+        "val_accuracy": 0.918
+      },
+      {
+        "step": 3000,
+        "train_loss": 0.1953,
+        "val_loss": 0.2666,
+        "train_accuracy": 0.9375,
+        "val_accuracy": 0.907
+      }
+    ]
+  },
+  "selected": {
+    "LaCAM-fast": {
+      "best": {
+        "step": 2750,
+        "train_loss": 0.2385,
+        "val_loss": 0.2344,
+        "train_accuracy": 0.9219,
+        "val_accuracy": 0.918,
+        "gap": 0.0040999999999999925,
+        "checkpoint": "D:\\College\\AI\\pathfinder\\runs\\stage4\\student_LaCAM-fast\\ckpt_standard_2750.pt"
+      },
+      "final": {
+        "step": 3000,
+        "train_loss": 0.1953,
+        "val_loss": 0.2666,
+        "train_accuracy": 0.9375,
+        "val_accuracy": 0.907,
+        "gap": -0.0713,
+        "checkpoint": "D:\\College\\AI\\pathfinder\\runs\\stage4\\student_LaCAM-fast\\ckpt_standard_3000.pt"
+      }
+    }
+  }
+}

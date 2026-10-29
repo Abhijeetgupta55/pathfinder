@@ -1,0 +1,62 @@
+{
+  "created_utc": "2026-10-29T13:57:50+00:00",
+  "repo": {
+    "commit": "8f1d850a614c841abe0bd1436293e51593d2e6fd",
+    "dirty": false
+  },
+  "third_party": {
+    "MAPF-GPT": {
+      "name": "MAPF-GPT",
+      "url": "https://github.com/Cognitive-AI-Systems/MAPF-GPT.git",
+      "commit": "842384ee18902b8e7c880c3f90c5fc8098520522",
+      "mode": "clone",
+      "path": "third_party/MAPF-GPT",
+      "checked_out_commit": "842384ee18902b8e7c880c3f90c5fc8098520522",
+      "dirty": true,
+      "present": true
+    },
+    "EECBS": {
+      "name": "EECBS",
+      "url": "https://github.com/Jiaoyang-Li/EECBS.git",
+      "commit": "06ec70585dc4ad73177580a4ef91138335fd4d24",
+      "mode": "clone",
+      "path": "third_party/EECBS",
+      "checked_out_commit": "06ec70585dc4ad73177580a4ef91138335fd4d24",
+      "dirty": false,
+      "present": true
+    },
+    "pypibt": {
+      "name": "pypibt",
+      "url": "https://github.com/Kei18/pypibt.git",
+      "commit": "a3c97f60413c6619a29a5022969896bc54877edc",
+      "mode": "vendored",
+      "path": "src/teach/vendor/pypibt",
+      "present": true
+    }
+  },
+  "package_versions": {
+    "pogema": "1.4.0",
+    "pogema-toolbox": "0.1.1",
+    "torch": "not installed",
+    "numpy": "1.26.4",
+    "pydantic": "1.9.1",
+    "pyarrow": "not installed"
+  },
+  "torch_build": {
+    "installed": false
+  },
+  "python_version": "3.12.10",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "pip_freeze_file": "pip_freeze.txt",
+  "seeds": {
+    "bootstrap_seed": 0,
+    "filter_seed": 0
+  },
+  "extra": {
+    "lessons_dir": "D:\\College\\AI\\pathfinder\\runs\\stage3\\lessons",
+    "lessons_summaries": [
+      "D:\\College\\AI\\pathfinder\\results\\stage3\\lessons_summary.json",
+      "D:\\College\\AI\\pathfinder\\results\\stage3\\lessons_summary_lacam_fast.json"
+    ]
+  }
+}

@@ -100,6 +100,29 @@ positions must use `-sampled`, or re-run with `--log-actions`.
 agree on CSR to within sampling noise, not bit-for-bit, because the policy
 samples its action.
 
+### Fourth teacher and unexplained moves (Reia)
+
+LaCAM-fast is LaCAM with a 1 s budget instead of LaCAM's, otherwise identical
+(`configs/teachers/LaCAM-fast.yaml`). Its lessons were built on the original
+851 shared puzzles, split and lesson counts; its student was trained with the
+same settings at seed 0, on an RTX 3050 Ti (the other students: MX450; both
+CUDA).
+
+| file | contents |
+| --- | --- |
+| `stage2/full_LaCAM-fast/LaCAM-fast.json` | every LaCAM-fast plan, as for the other teachers |
+| `stage3/lessons_summary_lacam_fast.json` | its lesson counts and split (same maps as `lessons_summary.json`) |
+| `stage4_curves_lacam_fast.json` | its training curve; best validation loss at step 2750 |
+| `checkpoints/student-LaCAM-fast-seed0.pt` | its student, best-validation checkpoint |
+| `stage5/eval_student-LaCAM-fast/` | that student on the four evaluation sets |
+| `comparison_four.csv` / `.json` | the four seed-0 students side by side |
+| `unexplained/unexplained.csv` | per teacher: waits off goal, detours, and **unexplained** moves (no robot within 2 cells), with map-bootstrap intervals |
+| `unexplained/unexplained_sensitivity.csv` | the same with "nearby" = 1, 2, 3, 5 cells |
+| `unexplained/unexplained_training.csv` | the same on the exact 262,144 training lessons each student saw |
+| `unexplained/unexplained.png` | the unexplained-move bar chart |
+| `unexplained_vs_student/points.csv` | one row per teacher: unexplained share vs student CSR (mean of 01-random and 02-mazes) |
+| `figures/unexplained_vs_student.png` | the four-point chart |
+
 ### Maps
 
 `maps/eval_maps.yaml` — the 49 grids the four evaluation sets reference, keyed
