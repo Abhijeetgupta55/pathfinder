@@ -1,16 +1,20 @@
 # Unexplained teacher moves: waits off goal and detours with no robot nearby.
 # Reads the raw (pre-dedup) lessons from build_lessons.py, as teachability does.
+# LaCAM-fast's raw lessons go in the same folder, under LaCAM-fast/raw/.
 lessons_dir: runs/stage3/lessons
-teachers: [LaCAM, EECBS, PIBT]
+teachers: [LaCAM, EECBS, PIBT, LaCAM-fast]
 # "Nearby" = another robot within this Manhattan distance; matches the `near`
 # stratum of teachability v2.
 near_threshold: 2
 # Re-measured at each of these, to show the ordering does not hinge on 2.
 # 5 is the window radius: no other robot visible at all.
 sensitivity_thresholds: [1, 2, 3, 5]
-# To rebuild the exact training lessons: train maps from this summary, the same
-# filter seed and lesson count build_lessons.py used.
-lessons_summary: results/stage3/lessons_summary.json
+# To rebuild the exact training lessons: train maps and lesson counts from
+# build_lessons.py's summaries (LaCAM-fast was built later, in its own run;
+# both must list the same training maps), and the same filter seed.
+lessons_summaries:
+  - results/stage3/lessons_summary.json
+  - results/stage3/lessons_summary_lacam_fast.json
 filter_seed: 0
 train_lessons: 262144
 bootstrap_iterations: 2000

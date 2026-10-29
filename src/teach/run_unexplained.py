@@ -57,7 +57,7 @@ CONFIG_KEYS: dict[str, type] = {
     "teachers": list,
     "near_threshold": int,
     "sensitivity_thresholds": list,
-    "lessons_summary": str,
+    "lessons_summaries": list,
     "filter_seed": int,
     "train_lessons": int,
     "bootstrap_iterations": int,
@@ -92,6 +92,9 @@ def load_config(path: Path) -> dict[str, Any]:
     ):
         raise UnexplainedError(
             f"{path}: sensitivity_thresholds must be a non-empty list of ints >= 0")
+    summaries = config["lessons_summaries"]
+    if not summaries or not all(isinstance(s, str) for s in summaries):
+        raise UnexplainedError(f"{path}: lessons_summaries must be a non-empty list of paths")
     if config["train_lessons"] < 1:
         raise UnexplainedError(f"{path}: train_lessons must be >= 1")
     if config["bootstrap_iterations"] < 1:
@@ -103,6 +106,30 @@ def resolve(path: str) -> Path:
     """Config paths are relative to the repository root."""
     candidate = Path(path)
     return candidate if candidate.is_absolute() else REPO_ROOT / candidate
+
+
+def load_summaries(paths: list[Path]) -> tuple[dict[str, Any], list[str]]:
+    """Per-teacher lesson stats and the training maps, from build_lessons outputs.
+
+    A teacher added later has its own summary file. Every file must name the
+    same training maps, or the teachers were not taught on the same split.
+    """
+    teachers: dict[str, Any] = {}
+    train_maps: list[str] | None = None
+    for path in paths:
+        summary = json.loads(path.read_text(encoding="utf-8"))
+        if train_maps is None:
+            train_maps = summary["train_map_names"]
+        elif summary["train_map_names"] != train_maps:
+            raise UnexplainedError(
+                f"{path} lists different training maps from {paths[0]}; "
+                "its teacher was not taught on the same split")
+        for name, stats in summary["teachers"].items():
+            if name in teachers:
+                raise UnexplainedError(f"{name} appears in more than one lessons summary")
+            teachers[name] = stats
+    assert train_maps is not None  # paths is non-empty (load_config)
+    return teachers, train_maps
 
 
 def make_figure(summaries: list[Summary], path: Path) -> None:
@@ -169,9 +196,8 @@ def main(argv: list[str] | None = None) -> int:
     out_dir = resolve(config["out_dir"]) / stamp
     out_dir.mkdir(parents=True, exist_ok=False)
 
-    summary_path = resolve(config["lessons_summary"])
-    lessons_summary = json.loads(summary_path.read_text(encoding="utf-8"))
-    train_maps = lessons_summary["train_map_names"]
+    summary_paths = [resolve(p) for p in config["lessons_summaries"]]
+    teacher_stats, train_maps = load_summaries(summary_paths)
 
     def measure(name: str, tokens: np.ndarray, actions: Any, maps: list[str],
                 threshold: int) -> tuple[Summary, np.ndarray]:
@@ -196,10 +222,12 @@ def main(argv: list[str] | None = None) -> int:
             row = measure(name, tokens, actions, maps, threshold)[0].as_row()
             sensitivity_rows.append({"near_threshold": threshold, **row})
 
-        recorded = lessons_summary["teachers"][name]["train_lessons"]
+        if name not in teacher_stats:
+            raise UnexplainedError(f"{name}: not in any of {config['lessons_summaries']}")
+        recorded = teacher_stats[name]["train_lessons"]
         if recorded != config["train_lessons"]:
             raise UnexplainedError(
-                f"{name}: {summary_path} records {recorded} training lessons, "
+                f"{name}: its lessons summary records {recorded} training lessons, "
                 f"config says {config['train_lessons']}")
         train_tokens, train_actions, train_map_of = training_lessons(
             tokens, actions, maps, train_maps, config["filter_seed"],
@@ -226,7 +254,8 @@ def main(argv: list[str] | None = None) -> int:
         seeds={"bootstrap_seed": config["seed"], "filter_seed": config["filter_seed"]},
         metrics={"teachers": rows, "sensitivity": sensitivity_rows,
                  "training_set": training_rows, "move_kinds": breakdowns},
-        extra={"lessons_dir": str(lessons_dir), "lessons_summary": str(summary_path)},
+        extra={"lessons_dir": str(lessons_dir),
+               "lessons_summaries": [str(p) for p in summary_paths]},
     )
 
     header = (f"{'teacher':<12}{'lessons':>10}{'wait':>9}{'detour':>9}"

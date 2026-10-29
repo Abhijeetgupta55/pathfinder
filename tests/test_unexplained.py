@@ -2,12 +2,13 @@
 
 from __future__ import annotations
 
+import json
 from pathlib import Path
 
 import numpy as np
 import pytest
 
-from teach.run_unexplained import load_config
+from teach.run_unexplained import load_config, load_summaries
 from teach.teachability import COST2GO_TOKENS, SLOT_TOKENS, WAIT, WAIT_ON_GOAL
 from teach.teachability_v2 import nearest_distance
 from teach.unexplained import (
@@ -224,13 +225,43 @@ lessons_dir: runs/stage3/lessons
 teachers: [LaCAM, EECBS, PIBT]
 near_threshold: 2
 sensitivity_thresholds: [1, 2, 3, 5]
-lessons_summary: results/stage3/lessons_summary.json
+lessons_summaries: [results/stage3/lessons_summary.json]
 filter_seed: 0
 train_lessons: 262144
 bootstrap_iterations: 100
 seed: 0
 out_dir: runs/unexplained
 """
+
+
+def write_summary(path: Path, teachers: list[str], train_maps: list[str]) -> Path:
+    path.write_text(json.dumps({
+        "train_map_names": train_maps,
+        "teachers": {t: {"train_lessons": 262144} for t in teachers},
+    }), encoding="utf-8")
+    return path
+
+
+def test_summaries_merge_teachers_that_share_a_split(tmp_path):
+    first = write_summary(tmp_path / "a.json", ["LaCAM", "PIBT"], ["m1", "m2"])
+    second = write_summary(tmp_path / "b.json", ["LaCAM-fast"], ["m1", "m2"])
+    teachers, train_maps = load_summaries([first, second])
+    assert sorted(teachers) == ["LaCAM", "LaCAM-fast", "PIBT"]
+    assert train_maps == ["m1", "m2"]
+
+
+def test_summaries_with_a_different_split_raise(tmp_path):
+    first = write_summary(tmp_path / "a.json", ["LaCAM"], ["m1", "m2"])
+    second = write_summary(tmp_path / "b.json", ["LaCAM-fast"], ["m1", "m3"])
+    with pytest.raises(UnexplainedError, match="same split"):
+        load_summaries([first, second])
+
+
+def test_a_teacher_in_two_summaries_raises(tmp_path):
+    first = write_summary(tmp_path / "a.json", ["LaCAM"], ["m1"])
+    second = write_summary(tmp_path / "b.json", ["LaCAM"], ["m1"])
+    with pytest.raises(UnexplainedError, match="more than one"):
+        load_summaries([first, second])
 
 
 def test_repository_config_loads():
@@ -248,6 +279,7 @@ def test_repository_config_loads():
     (GOOD_CONFIG.replace("[1, 2, 3, 5]", "[1, -2]"), "sensitivity_thresholds"),
     (GOOD_CONFIG.replace("[1, 2, 3, 5]", "[]"), "sensitivity_thresholds"),
     (GOOD_CONFIG.replace("train_lessons: 262144", "train_lessons: 0"), "train_lessons"),
+    (GOOD_CONFIG.replace("[results/stage3/lessons_summary.json]", "[]"), "lessons_summaries"),
 ])
 def test_bad_config_raises(tmp_path, text, message):
     path = tmp_path / "config.yaml"
