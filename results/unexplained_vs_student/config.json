@@ -1,0 +1,17 @@
+{
+  "unexplained_csv": "results/unexplained/unexplained.csv",
+  "eval_dir": "results/stage5",
+  "teachers": [
+    "EECBS",
+    "LaCAM",
+    "LaCAM-fast",
+    "PIBT"
+  ],
+  "eval_sets": [
+    "01-random",
+    "02-mazes"
+  ],
+  "bootstrap_iterations": 2000,
+  "seed": 0,
+  "out_dir": "runs/unexplained_vs_student"
+}

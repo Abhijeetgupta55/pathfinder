@@ -1,0 +1,50 @@
+{
+  "points": [
+    {
+      "teacher": "EECBS",
+      "unexplained": 0.00605,
+      "unexplained_ci_low": 0.005412,
+      "unexplained_ci_high": 0.006729,
+      "csr": 0.125,
+      "csr_ci_low": 0.0625,
+      "csr_ci_high": 0.1875,
+      "csr_01-random": 0.22916666666666666,
+      "csr_02-mazes": 0.020833333333333332
+    },
+    {
+      "teacher": "LaCAM",
+      "unexplained": 0.004048,
+      "unexplained_ci_low": 0.003697,
+      "unexplained_ci_high": 0.004419,
+      "csr": 0.23958333333333334,
+      "csr_ci_low": 0.16666666666666666,
+      "csr_ci_high": 0.3125,
+      "csr_01-random": 0.3541666666666667,
+      "csr_02-mazes": 0.125
+    },
+    {
+      "teacher": "LaCAM-fast",
+      "unexplained": 0.004041,
+      "unexplained_ci_low": 0.003695,
+      "unexplained_ci_high": 0.004406,
+      "csr": 0.30208333333333337,
+      "csr_ci_low": 0.22916666666666669,
+      "csr_ci_high": 0.375,
+      "csr_01-random": 0.3541666666666667,
+      "csr_02-mazes": 0.25
+    },
+    {
+      "teacher": "PIBT",
+      "unexplained": 0.0,
+      "unexplained_ci_low": 0.0,
+      "unexplained_ci_high": 0.0,
+      "csr": 0.3958333333333333,
+      "csr_ci_low": 0.3125,
+      "csr_ci_high": 0.4895833333333333,
+      "csr_01-random": 0.5625,
+      "csr_02-mazes": 0.22916666666666666
+    }
+  ],
+  "spearman_unexplained_vs_csr": -1.0,
+  "n_points": 4
+}
