@@ -1,12 +1,12 @@
 ﻿"""Build matched training sets, one per teacher.
 
     python src/teach/build_lessons.py --runs runs/stage2 --prefix full_ \
-        --puzzle-set runs/stage2/full --out runs/stage3/lessons
+        --puzzle-set results/stage2/full_puzzle_set --out runs/stage3/lessons
 
 A teacher added later is built on the original set, split and lesson counts:
 
     python src/teach/build_lessons.py --runs runs/stage2 --prefix full_ \
-        --puzzle-set runs/stage2/full --out runs/stage3/lessons_lacam_fast \
+        --puzzle-set results/stage2/full_puzzle_set --out runs/stage3/lessons_lacam_fast \
         --teachers LaCAM-fast --shared-teachers LaCAM EECBS PIBT \
         --train-lessons 262144 --validation-lessons 32768
 

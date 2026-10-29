@@ -1,0 +1,13 @@
+# One point per teacher: its unexplained-move share (x) against its student's
+# success (y). See src/teach/unexplained_vs_student.py.
+# The headline table of run_unexplained.py, as committed under results/.
+unexplained_csv: results/unexplained/unexplained.csv
+# Holds eval_student-<TEACHER>/ for every teacher below: the seed-0 student at
+# its best-validation checkpoint.
+eval_dir: results/stage5
+teachers: [EECBS, LaCAM, LaCAM-fast, PIBT]
+# The two sets every student was compared on; equal weight per set.
+eval_sets: [01-random, 02-mazes]
+bootstrap_iterations: 2000
+seed: 0
+out_dir: runs/unexplained_vs_student
