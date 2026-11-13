@@ -138,7 +138,20 @@ reconstruct this way, all with starts matching the rebuilt instance.
 
 ## Task 2 — why students fail, and a fix
 
-**Part 1, failure analysis.** Everything needed is committed.
+**Part 1, failure analysis.** Done: `src/teach/failure_analysis.py` (tests in
+`tests/test_failure_analysis.py`). Run it with
+`python src/teach/failure_analysis.py --export-replays`; output lands in
+`results/stage6/failure_analysis/` -- `counts.json` / `failures.json` (every
+classified robot, model x map_kind x label), one `heatmap_<model>.png` with a
+shared colour scale across its maps, and `replays/` with one exemplar per
+(model, label). Worth citing in the report: **"other" (stuck, no identifiable
+blocking neighbour) comes out close to "deadlock" in every model and both map
+kinds** -- that's a robot with a clear next cell that still won't take it,
+i.e. policy indecision rather than structural congestion, and the rules
+correctly refuse to force it into one of the four named categories rather
+than guessing.
+
+Everything needed was already committed before this ran.
 
 | step | use |
 | --- | --- |
