@@ -176,19 +176,29 @@ Note the two seeds disagree a little on LaCAM vs PIBT but not on the ordering;
 see decision 2 in `DECISIONS.md` before claiming any difference between two
 students.
 
-**Part 2, the stuck breaker.** This changes inference, so it goes in our code,
-not in `third_party/` (see `CLAUDE.md`). `src/teach/run_eval.py` already has the
-pattern you need: `make_greedy()` binds a different default on `GPT.act` without
-editing MAPF-GPT. A stuck breaker is the same shape — wrap `MAPFGPTInference.act`,
-track per-robot cell history, and raise the sampling temperature for robots that
-have not moved for N steps. Add it behind a flag so the unmodified policy stays
-runnable, and run the sweep as three evaluations per N:
+**Part 2, the stuck breaker.** Written: `src/teach/stuck_breaker.py`
+(`StuckTracker` + `install()`), wired into `src/teach/run_eval.py` as
+`--stuck-breaker --stuck-window N --stuck-temperature T`. `GPT.act` turned out
+to have *no* temperature knob at all to bind a default onto the way
+`make_greedy` binds `do_sample` (checked against the pinned upstream source),
+so it's replaced rather than wrapped, and `MAPFGPTInference.act` is copied and
+extended to track per-robot cell history and pass a per-robot temperature
+into it. See `PATCHES.md` for the exact diff and reasoning; pure-Python parts
+(`StuckTracker`) are unit-tested in `tests/test_stuck_breaker.py`.
+
+**Not run yet from this clone** — no `third_party/MAPF-GPT` build or GPU here.
+Run the sweep as three evaluations per N on the WSL/Linux box:
 
 ```bash
 .venv-linux/bin/python src/teach/run_eval.py \
     --model student-PIBT --weights "$PWD/results/checkpoints/student-PIBT-seed0.pt" \
-    --sets 01-random 02-mazes --out runs/stage6/breaker_N5_PIBT
+    --sets 01-random 02-mazes --out runs/stage6/breaker_N5_PIBT \
+    --stuck-breaker --stuck-window 5 --log-actions
 ```
+
+(`--log-actions` so the run can be fed back through `teach.load_rollouts` the
+same way the no-breaker baseline was, if you want to re-classify failures
+after the fix.)
 
 The six reported checkpoints are committed under `results/checkpoints/`, so
 nothing needs to be copied from anyone. They are the ones selected by lowest

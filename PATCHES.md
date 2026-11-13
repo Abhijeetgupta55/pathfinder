@@ -66,3 +66,47 @@ own C++ encoder (`tokenizer/encoder.cpp`) to produce the tokens.
 skew; the released MAPF-GPT checkpoints were trained with it. That is a genuine
 difference between the two groups of learned models and is recorded in
 `results/SUMMARY.md`.
+
+---
+
+## `src/teach/stuck_breaker.py`
+
+Copied from `MAPF-GPT gpt/inference.py @842384e` (`MAPFGPTInference.act`) and
+`gpt/model.py @842384e` (`GPT.act`). Task 2, Part 2 — the stuck-breaker fix.
+
+### Change 1 — `GPT.act` gains a `temperature` argument
+
+**What.** Upstream goes straight from the masked logits to `F.softmax`, no
+division. The patched version accepts `temperature: float | Tensor | None`
+(per-row tensor allowed) and divides the masked logits by it before the
+softmax when given; `None` (the default) runs the original line for line.
+
+**Why.** Upstream has no temperature knob at all to bind a default onto the
+way `run_eval.make_greedy` binds `do_sample` — there is nothing to wrap, the
+method has to be replaced. Verified against the real pinned source (not
+guessed): `GPT.act`'s body is quoted above in full; nothing else differs.
+
+### Change 2 — `MAPFGPTInference.act` tracks per-robot cell history
+
+**What.** Copied whole. Added: a `teach.stuck_breaker.StuckTracker` call on
+every step's `global_xy`, and a per-robot temperature vector (1.0, or
+`temperature` for a robot that hasn't changed cell in `window` steps) passed
+into the now-patched `GPT.act`. `reset_states` additionally clears the
+tracker, or a stuck window would carry over from the previous episode.
+
+**Why.** `MAPFGPTInference.act` builds the tensor it hands to `GPT.act`
+itself, with no parameter the toolbox's `act(observations)` call can
+influence from outside — so raising the temperature for specific robots means
+intercepting this method, not just its caller.
+
+**Scope.** No change to batching, to the pre-tokenised-input branch (nothing
+to track a position from there, so no robot is marked stuck on such a step),
+or to how actions are returned. Only applies when
+`install(window, temperature)` is called first (`run_eval.py
+--stuck-breaker`); the unmodified policy is unaffected otherwise.
+
+**Not yet run here.** Written and reviewed against the pinned upstream
+source, but this repo's sandbox has no `third_party/MAPF-GPT` build and no
+GPU, so `install()` itself has not executed. Before trusting a number from
+it: confirm `self.cfg.device`-consistent tensor placement and run the N = 3,
+5, 10 sweep on the WSL/Linux box per `results/README.md`.
