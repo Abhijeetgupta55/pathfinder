@@ -143,6 +143,21 @@ def build_parser() -> argparse.ArgumentParser:
              "sampling noise drives the ranking",
     )
     parser.add_argument(
+        "--stuck-breaker", action="store_true",
+        help="raise the sampling temperature for a robot that has not "
+             "changed cell in --stuck-window steps (Task 2, Part 2)",
+    )
+    parser.add_argument(
+        "--stuck-window", type=int, default=5,
+        help="steps without a cell change before the breaker kicks in; "
+             "results/README.md asks for the sweep 3, 5, 10 (default: 5)",
+    )
+    parser.add_argument(
+        "--stuck-temperature", type=float, default=2.0,
+        help="softmax temperature applied to a stuck robot's next action "
+             "(default: 2.0; only read when --stuck-breaker is set)",
+    )
+    parser.add_argument(
         "--log-actions", action="store_true",
         help="use create_logging_env so made_actions and init_positions are "
              "recorded; needed for wait-share and stuck-share analysis",
@@ -181,6 +196,18 @@ def main(argv: list[str] | None = None) -> int:
             raise EvalError("--greedy only applies to learned models")
         make_greedy()
         print("greedy decoding: do_sample=False")
+    if args.stuck_breaker:
+        if not is_learned(args.model):
+            raise EvalError("--stuck-breaker only applies to learned models")
+        if args.greedy:
+            raise EvalError(
+                "--stuck-breaker raises *sampling* temperature; it has no effect "
+                "under --greedy (do_sample=False never reaches softmax sampling)"
+            )
+        from teach.stuck_breaker import install as install_stuck_breaker
+
+        install_stuck_breaker(window=args.stuck_window, temperature=args.stuck_temperature)
+        print(f"stuck breaker: window={args.stuck_window} temperature={args.stuck_temperature}")
     ToolboxRegistry.register_maps(load_subset_maps())
 
     totals: dict[str, Any] = {}
@@ -221,6 +248,9 @@ def main(argv: list[str] | None = None) -> int:
             "total_instances": sum(totals.values()),
             "greedy": bool(args.greedy),
             "log_actions": bool(args.log_actions),
+            "stuck_breaker": bool(args.stuck_breaker),
+            "stuck_window": args.stuck_window if args.stuck_breaker else None,
+            "stuck_temperature": args.stuck_temperature if args.stuck_breaker else None,
         },
     )
     print(f"\n{args.model}: {sum(totals.values())} instances on {device} "
