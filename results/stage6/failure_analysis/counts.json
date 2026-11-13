@@ -1,0 +1,44 @@
+{
+  "LaCAM/random": {
+    "deadlock": 208,
+    "other": 230,
+    "goal_blocking": 15,
+    "back_and_forth": 6,
+    "head_on": 2
+  },
+  "LaCAM/mazes": {
+    "other": 382,
+    "deadlock": 402,
+    "head_on": 44,
+    "goal_blocking": 12,
+    "back_and_forth": 13
+  },
+  "EECBS/random": {
+    "goal_blocking": 62,
+    "deadlock": 218,
+    "other": 253,
+    "back_and_forth": 13,
+    "head_on": 4
+  },
+  "EECBS/mazes": {
+    "goal_blocking": 96,
+    "deadlock": 400,
+    "other": 358,
+    "head_on": 36,
+    "back_and_forth": 19
+  },
+  "PIBT/random": {
+    "goal_blocking": 11,
+    "other": 169,
+    "deadlock": 221,
+    "back_and_forth": 10,
+    "head_on": 2
+  },
+  "PIBT/mazes": {
+    "other": 348,
+    "deadlock": 302,
+    "back_and_forth": 21,
+    "head_on": 20,
+    "goal_blocking": 23
+  }
+}
