@@ -22,6 +22,38 @@ Per-instance result records are committed (14 MB). `runs/` is not: it holds the
 lessons (587 MB of `.arrow`) and the student checkpoints, and lives on the WSL
 box only. `results/README.md` says how to rebuild each one.
 
+## Demo viewer
+
+A static page that plays our recorded replays side by side and shows the result
+tables. Every number on screen is read from a file under `results/`, and the
+page prints the source path beside it; anything absent shows "not available"
+rather than a filled-in value.
+
+```bash
+python scripts/build_viewer_data.py     # collect + validate into viewer/data/
+python scripts/serve_viewer.py          # http://localhost:8000
+```
+
+The build step must be re-run after new results land. It validates every replay
+against the schema `src/teach/to_replay.py` writes (robot count constant across
+steps, one goal per robot, every position inside the map and off a wall) and
+skips invalid files with a message instead of repairing them. A scene is only
+built when all of its replays are on the *same* instance.
+
+Serving is needed because ES modules will not load over `file://`. Opening
+`viewer/index.html` directly still works for drag-and-drop: drop a replay JSON
+onto a panel.
+
+Keys: <kbd>Space</kbd> play, arrows step, <kbd>Home</kbd> restart,
+<kbd>1</kbd>/<kbd>2</kbd>/<kbd>3</kbd> panels, <kbd>F</kbd> fullscreen.
+
+**Record** captures the visible panels to MP4 where the browser supports it and
+WebM otherwise. To convert:
+
+```bash
+ffmpeg -i scene.webm -c:v libx264 -crf 20 -pix_fmt yuv420p scene.mp4
+```
+
 ## Teacher study setup
 
 Everything in `src/teach/` runs on **Linux**. This is not a preference:
